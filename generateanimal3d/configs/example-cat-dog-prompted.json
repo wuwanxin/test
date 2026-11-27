@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "profile": "auto",
+  "subjects": [
+    {"id": "cat", "species": "cat", "photo": "/data/codex-research/quadruped-animallift-20261126/inputs/cat_original.jpg",
+      "segmentation_prompt": {"box": [245,495,1445,985], "positive": [[790,720],[395,850],[480,560],[1360,880],[1250,760]], "negative": [[1470,840]]}},
+    {"id": "dog", "species": "dog", "photo": "/data/codex-research/quadruped-animallift-20261126/inputs/dog_original.jpg",
+      "segmentation_prompt": {"box": [430,600,1279,1085], "positive": [[640,800],[1000,840],[835,1040],[1170,1020],[500,870],[1250,680]], "negative": [[630,965]]}}
+  ]
+}

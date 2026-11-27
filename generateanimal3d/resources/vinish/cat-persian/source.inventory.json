@@ -1,0 +1,3271 @@
+{
+  "schema_version": 1,
+  "kind": "source_reference_inventory",
+  "source_file": "source.glb",
+  "source_url": "https://vinish-models.pages.dev/cats/persian.glb",
+  "source_page": "https://vinish.dev/free-3d-models/cats",
+  "source_sha256": "a85535d2cb40985174834035811f634cd39f39f5ea80d8ffd6bc4ffcbadb4944",
+  "bytes": 7259308,
+  "asset": {
+    "generator": "glTF-Transform v4.5.1",
+    "version": "2.0",
+    "copyright": "\"Persian Cat\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
+    "extras": {
+      "title": "Persian Cat",
+      "author": "vinish.dev",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://vinish.dev/free-3d-models/",
+      "credit": "\"Persian Cat\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0"
+    }
+  },
+  "joint_count": 32,
+  "bones": [
+    {
+      "joint_index": 0,
+      "node_index": 0,
+      "name": "Root",
+      "parent_node": 33,
+      "parent_joint_index": null,
+      "rest_node": {
+        "translation": [
+          0,
+          0.006793883629143238,
+          0
+        ]
+      }
+    },
+    {
+      "joint_index": 1,
+      "node_index": 1,
+      "name": "Hips",
+      "parent_node": 0,
+      "parent_joint_index": 0,
+      "rest_node": {
+        "translation": [
+          0,
+          0.2225,
+          -0.108375
+        ]
+      }
+    },
+    {
+      "joint_index": 2,
+      "node_index": 2,
+      "name": "Spine",
+      "parent_node": 1,
+      "parent_joint_index": 1,
+      "rest_node": {
+        "translation": [
+          0,
+          -0.0050000000000000044,
+          0.0810625
+        ]
+      }
+    },
+    {
+      "joint_index": 3,
+      "node_index": 3,
+      "name": "Chest",
+      "parent_node": 2,
+      "parent_joint_index": 2,
+      "rest_node": {
+        "translation": [
+          0,
+          -0.010000000000000009,
+          0.0710625
+        ]
+      }
+    },
+    {
+      "joint_index": 4,
+      "node_index": 4,
+      "name": "Neck1",
+      "parent_node": 3,
+      "parent_joint_index": 3,
+      "rest_node": {
+        "translation": [
+          0,
+          0.007300000000000001,
+          0.06815
+        ]
+      }
+    },
+    {
+      "joint_index": 5,
+      "node_index": 5,
+      "name": "Neck2",
+      "parent_node": 4,
+      "parent_joint_index": 4,
+      "rest_node": {
+        "translation": [
+          0,
+          0.018699999999999994,
+          0.020474999999999993
+        ]
+      }
+    },
+    {
+      "joint_index": 6,
+      "node_index": 6,
+      "name": "Head",
+      "parent_node": 5,
+      "parent_joint_index": 5,
+      "rest_node": {
+        "translation": [
+          0,
+          0.016500000000000015,
+          0.017625000000000002
+        ]
+      }
+    },
+    {
+      "joint_index": 7,
+      "node_index": 7,
+      "name": "Jaw",
+      "parent_node": 6,
+      "parent_joint_index": 6,
+      "rest_node": {
+        "translation": [
+          0,
+          -0.017031705343621556,
+          0.039282618778386624
+        ]
+      }
+    },
+    {
+      "joint_index": 8,
+      "node_index": 8,
+      "name": "Tail1",
+      "parent_node": 1,
+      "parent_joint_index": 1,
+      "rest_node": {
+        "translation": [
+          0,
+          0.013750000000000012,
+          -0.05249999999999999
+        ]
+      }
+    },
+    {
+      "joint_index": 9,
+      "node_index": 9,
+      "name": "Tail2",
+      "parent_node": 8,
+      "parent_joint_index": 8,
+      "rest_node": {
+        "translation": [
+          0,
+          -0.024999999999999994,
+          -0.03
+        ]
+      }
+    },
+    {
+      "joint_index": 10,
+      "node_index": 10,
+      "name": "Tail3",
+      "parent_node": 9,
+      "parent_joint_index": 9,
+      "rest_node": {
+        "translation": [
+          0,
+          -0.05000000000000002,
+          -0.024999999999999994
+        ]
+      }
+    },
+    {
+      "joint_index": 11,
+      "node_index": 11,
+      "name": "Tail4",
+      "parent_node": 10,
+      "parent_joint_index": 10,
+      "rest_node": {
+        "translation": [
+          0,
+          -0.04999999999999999,
+          -0.015000000000000013
+        ]
+      }
+    },
+    {
+      "joint_index": 12,
+      "node_index": 12,
+      "name": "Tail5",
+      "parent_node": 11,
+      "parent_joint_index": 11,
+      "rest_node": {
+        "translation": [
+          0,
+          -0.04500000000000001,
+          0
+        ]
+      }
+    },
+    {
+      "joint_index": 13,
+      "node_index": 13,
+      "name": "Tail6",
+      "parent_node": 12,
+      "parent_joint_index": 12,
+      "rest_node": {
+        "translation": [
+          0,
+          -0.03,
+          0.020000000000000018
+        ]
+      }
+    },
+    {
+      "joint_index": 14,
+      "node_index": 14,
+      "name": "Ear_L",
+      "parent_node": 6,
+      "parent_joint_index": 6,
+      "rest_node": {
+        "translation": [
+          0.019,
+          0.033384488163656356,
+          0.033284864428906547
+        ]
+      }
+    },
+    {
+      "joint_index": 15,
+      "node_index": 15,
+      "name": "Ear_R",
+      "parent_node": 6,
+      "parent_joint_index": 6,
+      "rest_node": {
+        "translation": [
+          -0.019,
+          0.033384488163656356,
+          0.033284864428906547
+        ]
+      }
+    },
+    {
+      "joint_index": 16,
+      "node_index": 16,
+      "name": "Front_Upper_L",
+      "parent_node": 3,
+      "parent_joint_index": 3,
+      "rest_node": {
+        "translation": [
+          0.026350000000000002,
+          -0.03749999999999998,
+          0.065
+        ]
+      }
+    },
+    {
+      "joint_index": 17,
+      "node_index": 17,
+      "name": "Front_Lower_L",
+      "parent_node": 16,
+      "parent_joint_index": 16,
+      "rest_node": {
+        "translation": [
+          0.0019999999999999983,
+          -0.03,
+          -0.045
+        ]
+      }
+    },
+    {
+      "joint_index": 18,
+      "node_index": 18,
+      "name": "Front_Pastern_L",
+      "parent_node": 17,
+      "parent_joint_index": 17,
+      "rest_node": {
+        "translation": [
+          -0.0019999999999999983,
+          -0.0975,
+          0.0062500000000000056
+        ]
+      }
+    },
+    {
+      "joint_index": 19,
+      "node_index": 19,
+      "name": "Front_Paw_L",
+      "parent_node": 18,
+      "parent_joint_index": 18,
+      "rest_node": {
+        "translation": [
+          0,
+          -0.030900000000000004,
+          0.008749999999999994
+        ]
+      }
+    },
+    {
+      "joint_index": 20,
+      "node_index": 20,
+      "name": "Hind_Upper_L",
+      "parent_node": 1,
+      "parent_joint_index": 1,
+      "rest_node": {
+        "translation": [
+          0.024565000000000003,
+          -0.0050000000000000044,
+          -0.017499999999999988
+        ]
+      }
+    },
+    {
+      "joint_index": 21,
+      "node_index": 21,
+      "name": "Hind_Lower_L",
+      "parent_node": 20,
+      "parent_joint_index": 20,
+      "rest_node": {
+        "translation": [
+          0.007335000000000001,
+          -0.0875,
+          0.05199999999999999
+        ]
+      }
+    },
+    {
+      "joint_index": 22,
+      "node_index": 22,
+      "name": "Hind_Pastern_L",
+      "parent_node": 21,
+      "parent_joint_index": 21,
+      "rest_node": {
+        "translation": [
+          -0.002999999999999999,
+          -0.07,
+          -0.0945
+        ]
+      }
+    },
+    {
+      "joint_index": 23,
+      "node_index": 23,
+      "name": "Hind_Paw_L",
+      "parent_node": 22,
+      "parent_joint_index": 22,
+      "rest_node": {
+        "translation": [
+          0,
+          -0.0484,
+          0.013500000000000012
+        ]
+      }
+    },
+    {
+      "joint_index": 24,
+      "node_index": 24,
+      "name": "Front_Upper_R",
+      "parent_node": 3,
+      "parent_joint_index": 3,
+      "rest_node": {
+        "translation": [
+          -0.026350000000000002,
+          -0.03749999999999998,
+          0.065
+        ]
+      }
+    },
+    {
+      "joint_index": 25,
+      "node_index": 25,
+      "name": "Front_Lower_R",
+      "parent_node": 24,
+      "parent_joint_index": 24,
+      "rest_node": {
+        "translation": [
+          -0.0019999999999999983,
+          -0.03,
+          -0.045
+        ]
+      }
+    },
+    {
+      "joint_index": 26,
+      "node_index": 26,
+      "name": "Front_Pastern_R",
+      "parent_node": 25,
+      "parent_joint_index": 25,
+      "rest_node": {
+        "translation": [
+          0.0019999999999999983,
+          -0.0975,
+          0.0062500000000000056
+        ]
+      }
+    },
+    {
+      "joint_index": 27,
+      "node_index": 27,
+      "name": "Front_Paw_R",
+      "parent_node": 26,
+      "parent_joint_index": 26,
+      "rest_node": {
+        "translation": [
+          0,
+          -0.030900000000000004,
+          0.008749999999999994
+        ]
+      }
+    },
+    {
+      "joint_index": 28,
+      "node_index": 28,
+      "name": "Hind_Upper_R",
+      "parent_node": 1,
+      "parent_joint_index": 1,
+      "rest_node": {
+        "translation": [
+          -0.024565000000000003,
+          -0.0050000000000000044,
+          -0.017499999999999988
+        ]
+      }
+    },
+    {
+      "joint_index": 29,
+      "node_index": 29,
+      "name": "Hind_Lower_R",
+      "parent_node": 28,
+      "parent_joint_index": 28,
+      "rest_node": {
+        "translation": [
+          -0.007335000000000001,
+          -0.0875,
+          0.05199999999999999
+        ]
+      }
+    },
+    {
+      "joint_index": 30,
+      "node_index": 30,
+      "name": "Hind_Pastern_R",
+      "parent_node": 29,
+      "parent_joint_index": 29,
+      "rest_node": {
+        "translation": [
+          0.002999999999999999,
+          -0.07,
+          -0.0945
+        ]
+      }
+    },
+    {
+      "joint_index": 31,
+      "node_index": 31,
+      "name": "Hind_Paw_R",
+      "parent_node": 30,
+      "parent_joint_index": 30,
+      "rest_node": {
+        "translation": [
+          0,
+          -0.0484,
+          0.013500000000000012
+        ]
+      }
+    }
+  ],
+  "inverse_bind_matrices_column_major": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      -0.0,
+      -0.006793883629143238,
+      -0.0,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      -0.0,
+      -0.22929388284683228,
+      0.10837499797344208,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      -0.0,
+      -0.22429388761520386,
+      0.027312500402331352,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      -0.0,
+      -0.21429388225078583,
+      -0.04374999925494194,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      -0.0,
+      -0.22159388661384583,
+      -0.11190000176429749,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      -0.0,
+      -0.24029389023780823,
+      -0.13237500190734863,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      -0.0,
+      -0.25679388642311096,
+      -0.15000000596046448,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      -0.0,
+      -0.23976217210292816,
+      -0.18928262591362,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      -0.0,
+      -0.24304388463497162,
+      0.16087499260902405,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      -0.0,
+      -0.21804387867450714,
+      0.19087499380111694,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      -0.0,
+      -0.16804388165473938,
+      0.21587499976158142,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      -0.0,
+      -0.11804388463497162,
+      0.23087500035762787,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      -0.0,
+      -0.07304388284683228,
+      0.23087500035762787,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      -0.0,
+      -0.04304388538002968,
+      0.210875004529953,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      -0.01899999938905239,
+      -0.2901783585548401,
+      -0.18328486382961273,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.01899999938905239,
+      -0.2901783585548401,
+      -0.18328486382961273,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      -0.026350000873208046,
+      -0.1767938882112503,
+      -0.10875000059604645,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      -0.028349999338388443,
+      -0.1467938870191574,
+      -0.0637499988079071,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      -0.026350000873208046,
+      -0.0492938831448555,
+      -0.07000000029802322,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      -0.026350000873208046,
+      -0.018393883481621742,
+      -0.07874999940395355,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      -0.02456500008702278,
+      -0.22429388761520386,
+      0.12587499618530273,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      -0.03189999982714653,
+      -0.13679388165473938,
+      0.07387500256299973,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      -0.02889999933540821,
+      -0.06679388135671616,
+      0.16837500035762787,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      -0.02889999933540821,
+      -0.018393883481621742,
+      0.1548749953508377,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.026350000873208046,
+      -0.1767938882112503,
+      -0.10875000059604645,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.028349999338388443,
+      -0.1467938870191574,
+      -0.0637499988079071,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.026350000873208046,
+      -0.0492938831448555,
+      -0.07000000029802322,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.026350000873208046,
+      -0.018393883481621742,
+      -0.07874999940395355,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.02456500008702278,
+      -0.22429388761520386,
+      0.12587499618530273,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.03189999982714653,
+      -0.13679388165473938,
+      0.07387500256299973,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.02889999933540821,
+      -0.06679388135671616,
+      0.16837500035762787,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.02889999933540821,
+      -0.018393883481621742,
+      0.1548749953508377,
+      1.0
+    ]
+  ],
+  "nodes": [
+    {
+      "name": "Root",
+      "translation": [
+        0,
+        0.006793883629143238,
+        0
+      ],
+      "children": [
+        1
+      ]
+    },
+    {
+      "name": "Hips",
+      "translation": [
+        0,
+        0.2225,
+        -0.108375
+      ],
+      "children": [
+        2,
+        8,
+        20,
+        28
+      ]
+    },
+    {
+      "name": "Spine",
+      "translation": [
+        0,
+        -0.0050000000000000044,
+        0.0810625
+      ],
+      "children": [
+        3
+      ]
+    },
+    {
+      "name": "Chest",
+      "translation": [
+        0,
+        -0.010000000000000009,
+        0.0710625
+      ],
+      "children": [
+        4,
+        16,
+        24
+      ]
+    },
+    {
+      "name": "Neck1",
+      "translation": [
+        0,
+        0.007300000000000001,
+        0.06815
+      ],
+      "children": [
+        5
+      ]
+    },
+    {
+      "name": "Neck2",
+      "translation": [
+        0,
+        0.018699999999999994,
+        0.020474999999999993
+      ],
+      "children": [
+        6
+      ]
+    },
+    {
+      "name": "Head",
+      "translation": [
+        0,
+        0.016500000000000015,
+        0.017625000000000002
+      ],
+      "children": [
+        7,
+        14,
+        15
+      ]
+    },
+    {
+      "name": "Jaw",
+      "translation": [
+        0,
+        -0.017031705343621556,
+        0.039282618778386624
+      ]
+    },
+    {
+      "name": "Tail1",
+      "translation": [
+        0,
+        0.013750000000000012,
+        -0.05249999999999999
+      ],
+      "children": [
+        9
+      ]
+    },
+    {
+      "name": "Tail2",
+      "translation": [
+        0,
+        -0.024999999999999994,
+        -0.03
+      ],
+      "children": [
+        10
+      ]
+    },
+    {
+      "name": "Tail3",
+      "translation": [
+        0,
+        -0.05000000000000002,
+        -0.024999999999999994
+      ],
+      "children": [
+        11
+      ]
+    },
+    {
+      "name": "Tail4",
+      "translation": [
+        0,
+        -0.04999999999999999,
+        -0.015000000000000013
+      ],
+      "children": [
+        12
+      ]
+    },
+    {
+      "name": "Tail5",
+      "translation": [
+        0,
+        -0.04500000000000001,
+        0
+      ],
+      "children": [
+        13
+      ]
+    },
+    {
+      "name": "Tail6",
+      "translation": [
+        0,
+        -0.03,
+        0.020000000000000018
+      ]
+    },
+    {
+      "name": "Ear_L",
+      "translation": [
+        0.019,
+        0.033384488163656356,
+        0.033284864428906547
+      ]
+    },
+    {
+      "name": "Ear_R",
+      "translation": [
+        -0.019,
+        0.033384488163656356,
+        0.033284864428906547
+      ]
+    },
+    {
+      "name": "Front_Upper_L",
+      "translation": [
+        0.026350000000000002,
+        -0.03749999999999998,
+        0.065
+      ],
+      "children": [
+        17
+      ]
+    },
+    {
+      "name": "Front_Lower_L",
+      "translation": [
+        0.0019999999999999983,
+        -0.03,
+        -0.045
+      ],
+      "children": [
+        18
+      ]
+    },
+    {
+      "name": "Front_Pastern_L",
+      "translation": [
+        -0.0019999999999999983,
+        -0.0975,
+        0.0062500000000000056
+      ],
+      "children": [
+        19
+      ]
+    },
+    {
+      "name": "Front_Paw_L",
+      "translation": [
+        0,
+        -0.030900000000000004,
+        0.008749999999999994
+      ]
+    },
+    {
+      "name": "Hind_Upper_L",
+      "translation": [
+        0.024565000000000003,
+        -0.0050000000000000044,
+        -0.017499999999999988
+      ],
+      "children": [
+        21
+      ]
+    },
+    {
+      "name": "Hind_Lower_L",
+      "translation": [
+        0.007335000000000001,
+        -0.0875,
+        0.05199999999999999
+      ],
+      "children": [
+        22
+      ]
+    },
+    {
+      "name": "Hind_Pastern_L",
+      "translation": [
+        -0.002999999999999999,
+        -0.07,
+        -0.0945
+      ],
+      "children": [
+        23
+      ]
+    },
+    {
+      "name": "Hind_Paw_L",
+      "translation": [
+        0,
+        -0.0484,
+        0.013500000000000012
+      ]
+    },
+    {
+      "name": "Front_Upper_R",
+      "translation": [
+        -0.026350000000000002,
+        -0.03749999999999998,
+        0.065
+      ],
+      "children": [
+        25
+      ]
+    },
+    {
+      "name": "Front_Lower_R",
+      "translation": [
+        -0.0019999999999999983,
+        -0.03,
+        -0.045
+      ],
+      "children": [
+        26
+      ]
+    },
+    {
+      "name": "Front_Pastern_R",
+      "translation": [
+        0.0019999999999999983,
+        -0.0975,
+        0.0062500000000000056
+      ],
+      "children": [
+        27
+      ]
+    },
+    {
+      "name": "Front_Paw_R",
+      "translation": [
+        0,
+        -0.030900000000000004,
+        0.008749999999999994
+      ]
+    },
+    {
+      "name": "Hind_Upper_R",
+      "translation": [
+        -0.024565000000000003,
+        -0.0050000000000000044,
+        -0.017499999999999988
+      ],
+      "children": [
+        29
+      ]
+    },
+    {
+      "name": "Hind_Lower_R",
+      "translation": [
+        -0.007335000000000001,
+        -0.0875,
+        0.05199999999999999
+      ],
+      "children": [
+        30
+      ]
+    },
+    {
+      "name": "Hind_Pastern_R",
+      "translation": [
+        0.002999999999999999,
+        -0.07,
+        -0.0945
+      ],
+      "children": [
+        31
+      ]
+    },
+    {
+      "name": "Hind_Paw_R",
+      "translation": [
+        0,
+        -0.0484,
+        0.013500000000000012
+      ]
+    },
+    {
+      "name": "Persian_Cat_Body",
+      "mesh": 0,
+      "skin": 0
+    },
+    {
+      "name": "Armature",
+      "children": [
+        0
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Persian Cat",
+      "nodes": [
+        32,
+        33
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "name": "Idle",
+      "tracks": [
+        {
+          "node": 3,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 4,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 5,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 6,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 7,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": false
+        },
+        {
+          "node": 8,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 9,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 10,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 11,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 12,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 13,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 14,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 15,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 16,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 17,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 18,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 19,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": false
+        },
+        {
+          "node": 20,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 21,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 22,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 23,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": false
+        },
+        {
+          "node": 24,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 25,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 26,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 27,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": false
+        },
+        {
+          "node": 28,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 29,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 30,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 31,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": false
+        },
+        {
+          "node": 0,
+          "path": "translation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        }
+      ],
+      "duration": 3.0
+    },
+    {
+      "name": "Walk",
+      "tracks": [
+        {
+          "node": 1,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 24,
+          "start": 0.0,
+          "end": 0.9599999785423279,
+          "nonconstant": true
+        },
+        {
+          "node": 2,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 24,
+          "start": 0.0,
+          "end": 0.9599999785423279,
+          "nonconstant": true
+        },
+        {
+          "node": 3,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 24,
+          "start": 0.0,
+          "end": 0.9599999785423279,
+          "nonconstant": true
+        },
+        {
+          "node": 4,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 24,
+          "start": 0.0,
+          "end": 0.9599999785423279,
+          "nonconstant": true
+        },
+        {
+          "node": 5,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 24,
+          "start": 0.0,
+          "end": 0.9599999785423279,
+          "nonconstant": false
+        },
+        {
+          "node": 6,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 24,
+          "start": 0.0,
+          "end": 0.9599999785423279,
+          "nonconstant": true
+        },
+        {
+          "node": 7,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 24,
+          "start": 0.0,
+          "end": 0.9599999785423279,
+          "nonconstant": false
+        },
+        {
+          "node": 8,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 24,
+          "start": 0.0,
+          "end": 0.9599999785423279,
+          "nonconstant": true
+        },
+        {
+          "node": 9,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 24,
+          "start": 0.0,
+          "end": 0.9599999785423279,
+          "nonconstant": true
+        },
+        {
+          "node": 10,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 24,
+          "start": 0.0,
+          "end": 0.9599999785423279,
+          "nonconstant": true
+        },
+        {
+          "node": 11,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 24,
+          "start": 0.0,
+          "end": 0.9599999785423279,
+          "nonconstant": true
+        },
+        {
+          "node": 12,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 24,
+          "start": 0.0,
+          "end": 0.9599999785423279,
+          "nonconstant": true
+        },
+        {
+          "node": 13,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 24,
+          "start": 0.0,
+          "end": 0.9599999785423279,
+          "nonconstant": true
+        },
+        {
+          "node": 14,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 24,
+          "start": 0.0,
+          "end": 0.9599999785423279,
+          "nonconstant": true
+        },
+        {
+          "node": 15,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 24,
+          "start": 0.0,
+          "end": 0.9599999785423279,
+          "nonconstant": true
+        },
+        {
+          "node": 16,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 24,
+          "start": 0.0,
+          "end": 0.9599999785423279,
+          "nonconstant": true
+        },
+        {
+          "node": 17,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 24,
+          "start": 0.0,
+          "end": 0.9599999785423279,
+          "nonconstant": true
+        },
+        {
+          "node": 18,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 24,
+          "start": 0.0,
+          "end": 0.9599999785423279,
+          "nonconstant": true
+        },
+        {
+          "node": 19,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 24,
+          "start": 0.0,
+          "end": 0.9599999785423279,
+          "nonconstant": true
+        },
+        {
+          "node": 20,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 24,
+          "start": 0.0,
+          "end": 0.9599999785423279,
+          "nonconstant": true
+        },
+        {
+          "node": 21,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 24,
+          "start": 0.0,
+          "end": 0.9599999785423279,
+          "nonconstant": true
+        },
+        {
+          "node": 22,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 24,
+          "start": 0.0,
+          "end": 0.9599999785423279,
+          "nonconstant": true
+        },
+        {
+          "node": 23,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 24,
+          "start": 0.0,
+          "end": 0.9599999785423279,
+          "nonconstant": true
+        },
+        {
+          "node": 24,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 24,
+          "start": 0.0,
+          "end": 0.9599999785423279,
+          "nonconstant": true
+        },
+        {
+          "node": 25,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 24,
+          "start": 0.0,
+          "end": 0.9599999785423279,
+          "nonconstant": true
+        },
+        {
+          "node": 26,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 24,
+          "start": 0.0,
+          "end": 0.9599999785423279,
+          "nonconstant": true
+        },
+        {
+          "node": 27,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 24,
+          "start": 0.0,
+          "end": 0.9599999785423279,
+          "nonconstant": true
+        },
+        {
+          "node": 28,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 24,
+          "start": 0.0,
+          "end": 0.9599999785423279,
+          "nonconstant": true
+        },
+        {
+          "node": 29,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 24,
+          "start": 0.0,
+          "end": 0.9599999785423279,
+          "nonconstant": true
+        },
+        {
+          "node": 30,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 24,
+          "start": 0.0,
+          "end": 0.9599999785423279,
+          "nonconstant": true
+        },
+        {
+          "node": 31,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 24,
+          "start": 0.0,
+          "end": 0.9599999785423279,
+          "nonconstant": true
+        },
+        {
+          "node": 0,
+          "path": "translation",
+          "interpolation": "LINEAR",
+          "keys": 24,
+          "start": 0.0,
+          "end": 0.9599999785423279,
+          "nonconstant": true
+        }
+      ],
+      "duration": 0.9599999785423279
+    },
+    {
+      "name": "Trot",
+      "tracks": [
+        {
+          "node": 1,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 14,
+          "start": 0.0,
+          "end": 0.5600000023841858,
+          "nonconstant": true
+        },
+        {
+          "node": 2,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 14,
+          "start": 0.0,
+          "end": 0.5600000023841858,
+          "nonconstant": true
+        },
+        {
+          "node": 3,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 14,
+          "start": 0.0,
+          "end": 0.5600000023841858,
+          "nonconstant": true
+        },
+        {
+          "node": 4,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 14,
+          "start": 0.0,
+          "end": 0.5600000023841858,
+          "nonconstant": true
+        },
+        {
+          "node": 5,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 14,
+          "start": 0.0,
+          "end": 0.5600000023841858,
+          "nonconstant": false
+        },
+        {
+          "node": 6,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 14,
+          "start": 0.0,
+          "end": 0.5600000023841858,
+          "nonconstant": true
+        },
+        {
+          "node": 7,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 14,
+          "start": 0.0,
+          "end": 0.5600000023841858,
+          "nonconstant": false
+        },
+        {
+          "node": 8,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 14,
+          "start": 0.0,
+          "end": 0.5600000023841858,
+          "nonconstant": true
+        },
+        {
+          "node": 9,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 14,
+          "start": 0.0,
+          "end": 0.5600000023841858,
+          "nonconstant": true
+        },
+        {
+          "node": 10,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 14,
+          "start": 0.0,
+          "end": 0.5600000023841858,
+          "nonconstant": true
+        },
+        {
+          "node": 11,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 14,
+          "start": 0.0,
+          "end": 0.5600000023841858,
+          "nonconstant": true
+        },
+        {
+          "node": 12,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 14,
+          "start": 0.0,
+          "end": 0.5600000023841858,
+          "nonconstant": true
+        },
+        {
+          "node": 13,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 14,
+          "start": 0.0,
+          "end": 0.5600000023841858,
+          "nonconstant": true
+        },
+        {
+          "node": 14,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 14,
+          "start": 0.0,
+          "end": 0.5600000023841858,
+          "nonconstant": true
+        },
+        {
+          "node": 15,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 14,
+          "start": 0.0,
+          "end": 0.5600000023841858,
+          "nonconstant": true
+        },
+        {
+          "node": 16,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 14,
+          "start": 0.0,
+          "end": 0.5600000023841858,
+          "nonconstant": true
+        },
+        {
+          "node": 17,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 14,
+          "start": 0.0,
+          "end": 0.5600000023841858,
+          "nonconstant": true
+        },
+        {
+          "node": 18,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 14,
+          "start": 0.0,
+          "end": 0.5600000023841858,
+          "nonconstant": true
+        },
+        {
+          "node": 19,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 14,
+          "start": 0.0,
+          "end": 0.5600000023841858,
+          "nonconstant": true
+        },
+        {
+          "node": 20,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 14,
+          "start": 0.0,
+          "end": 0.5600000023841858,
+          "nonconstant": true
+        },
+        {
+          "node": 21,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 14,
+          "start": 0.0,
+          "end": 0.5600000023841858,
+          "nonconstant": true
+        },
+        {
+          "node": 22,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 14,
+          "start": 0.0,
+          "end": 0.5600000023841858,
+          "nonconstant": true
+        },
+        {
+          "node": 23,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 14,
+          "start": 0.0,
+          "end": 0.5600000023841858,
+          "nonconstant": true
+        },
+        {
+          "node": 24,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 14,
+          "start": 0.0,
+          "end": 0.5600000023841858,
+          "nonconstant": true
+        },
+        {
+          "node": 25,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 14,
+          "start": 0.0,
+          "end": 0.5600000023841858,
+          "nonconstant": true
+        },
+        {
+          "node": 26,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 14,
+          "start": 0.0,
+          "end": 0.5600000023841858,
+          "nonconstant": true
+        },
+        {
+          "node": 27,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 14,
+          "start": 0.0,
+          "end": 0.5600000023841858,
+          "nonconstant": true
+        },
+        {
+          "node": 28,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 14,
+          "start": 0.0,
+          "end": 0.5600000023841858,
+          "nonconstant": true
+        },
+        {
+          "node": 29,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 14,
+          "start": 0.0,
+          "end": 0.5600000023841858,
+          "nonconstant": true
+        },
+        {
+          "node": 30,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 14,
+          "start": 0.0,
+          "end": 0.5600000023841858,
+          "nonconstant": true
+        },
+        {
+          "node": 31,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 14,
+          "start": 0.0,
+          "end": 0.5600000023841858,
+          "nonconstant": true
+        },
+        {
+          "node": 0,
+          "path": "translation",
+          "interpolation": "LINEAR",
+          "keys": 14,
+          "start": 0.0,
+          "end": 0.5600000023841858,
+          "nonconstant": true
+        }
+      ],
+      "duration": 0.5600000023841858
+    },
+    {
+      "name": "Run",
+      "tracks": [
+        {
+          "node": 1,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 12,
+          "start": 0.0,
+          "end": 0.4399999976158142,
+          "nonconstant": true
+        },
+        {
+          "node": 2,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 12,
+          "start": 0.0,
+          "end": 0.4399999976158142,
+          "nonconstant": true
+        },
+        {
+          "node": 3,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 12,
+          "start": 0.0,
+          "end": 0.4399999976158142,
+          "nonconstant": true
+        },
+        {
+          "node": 4,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 12,
+          "start": 0.0,
+          "end": 0.4399999976158142,
+          "nonconstant": true
+        },
+        {
+          "node": 5,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 12,
+          "start": 0.0,
+          "end": 0.4399999976158142,
+          "nonconstant": true
+        },
+        {
+          "node": 6,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 12,
+          "start": 0.0,
+          "end": 0.4399999976158142,
+          "nonconstant": true
+        },
+        {
+          "node": 7,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 12,
+          "start": 0.0,
+          "end": 0.4399999976158142,
+          "nonconstant": false
+        },
+        {
+          "node": 8,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 12,
+          "start": 0.0,
+          "end": 0.4399999976158142,
+          "nonconstant": true
+        },
+        {
+          "node": 9,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 12,
+          "start": 0.0,
+          "end": 0.4399999976158142,
+          "nonconstant": true
+        },
+        {
+          "node": 10,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 12,
+          "start": 0.0,
+          "end": 0.4399999976158142,
+          "nonconstant": true
+        },
+        {
+          "node": 11,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 12,
+          "start": 0.0,
+          "end": 0.4399999976158142,
+          "nonconstant": true
+        },
+        {
+          "node": 12,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 12,
+          "start": 0.0,
+          "end": 0.4399999976158142,
+          "nonconstant": true
+        },
+        {
+          "node": 13,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 12,
+          "start": 0.0,
+          "end": 0.4399999976158142,
+          "nonconstant": true
+        },
+        {
+          "node": 14,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 12,
+          "start": 0.0,
+          "end": 0.4399999976158142,
+          "nonconstant": true
+        },
+        {
+          "node": 15,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 12,
+          "start": 0.0,
+          "end": 0.4399999976158142,
+          "nonconstant": true
+        },
+        {
+          "node": 16,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 12,
+          "start": 0.0,
+          "end": 0.4399999976158142,
+          "nonconstant": true
+        },
+        {
+          "node": 17,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 12,
+          "start": 0.0,
+          "end": 0.4399999976158142,
+          "nonconstant": true
+        },
+        {
+          "node": 18,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 12,
+          "start": 0.0,
+          "end": 0.4399999976158142,
+          "nonconstant": true
+        },
+        {
+          "node": 19,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 12,
+          "start": 0.0,
+          "end": 0.4399999976158142,
+          "nonconstant": true
+        },
+        {
+          "node": 20,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 12,
+          "start": 0.0,
+          "end": 0.4399999976158142,
+          "nonconstant": true
+        },
+        {
+          "node": 21,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 12,
+          "start": 0.0,
+          "end": 0.4399999976158142,
+          "nonconstant": true
+        },
+        {
+          "node": 22,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 12,
+          "start": 0.0,
+          "end": 0.4399999976158142,
+          "nonconstant": true
+        },
+        {
+          "node": 23,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 12,
+          "start": 0.0,
+          "end": 0.4399999976158142,
+          "nonconstant": true
+        },
+        {
+          "node": 24,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 12,
+          "start": 0.0,
+          "end": 0.4399999976158142,
+          "nonconstant": true
+        },
+        {
+          "node": 25,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 12,
+          "start": 0.0,
+          "end": 0.4399999976158142,
+          "nonconstant": true
+        },
+        {
+          "node": 26,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 12,
+          "start": 0.0,
+          "end": 0.4399999976158142,
+          "nonconstant": true
+        },
+        {
+          "node": 27,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 12,
+          "start": 0.0,
+          "end": 0.4399999976158142,
+          "nonconstant": true
+        },
+        {
+          "node": 28,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 12,
+          "start": 0.0,
+          "end": 0.4399999976158142,
+          "nonconstant": true
+        },
+        {
+          "node": 29,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 12,
+          "start": 0.0,
+          "end": 0.4399999976158142,
+          "nonconstant": true
+        },
+        {
+          "node": 30,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 12,
+          "start": 0.0,
+          "end": 0.4399999976158142,
+          "nonconstant": true
+        },
+        {
+          "node": 31,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 12,
+          "start": 0.0,
+          "end": 0.4399999976158142,
+          "nonconstant": true
+        },
+        {
+          "node": 0,
+          "path": "translation",
+          "interpolation": "LINEAR",
+          "keys": 12,
+          "start": 0.0,
+          "end": 0.4399999976158142,
+          "nonconstant": true
+        }
+      ],
+      "duration": 0.4399999976158142
+    },
+    {
+      "name": "Sit",
+      "tracks": [
+        {
+          "node": 1,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": false
+        },
+        {
+          "node": 2,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": false
+        },
+        {
+          "node": 3,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 4,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 5,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 6,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 7,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": false
+        },
+        {
+          "node": 8,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 9,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 10,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 11,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 12,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 13,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 14,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 15,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 16,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 17,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 18,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 19,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": false
+        },
+        {
+          "node": 20,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": false
+        },
+        {
+          "node": 21,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": false
+        },
+        {
+          "node": 22,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": false
+        },
+        {
+          "node": 23,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": false
+        },
+        {
+          "node": 24,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 25,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 26,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": true
+        },
+        {
+          "node": 27,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": false
+        },
+        {
+          "node": 28,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": false
+        },
+        {
+          "node": 29,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": false
+        },
+        {
+          "node": 30,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": false
+        },
+        {
+          "node": 31,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": false
+        },
+        {
+          "node": 0,
+          "path": "translation",
+          "interpolation": "LINEAR",
+          "keys": 73,
+          "start": 0.0,
+          "end": 3.0,
+          "nonconstant": false
+        }
+      ],
+      "duration": 3.0
+    },
+    {
+      "name": "Meow",
+      "tracks": [
+        {
+          "node": 1,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 37,
+          "start": 0.0,
+          "end": 1.5,
+          "nonconstant": true
+        },
+        {
+          "node": 3,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 37,
+          "start": 0.0,
+          "end": 1.5,
+          "nonconstant": true
+        },
+        {
+          "node": 4,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 37,
+          "start": 0.0,
+          "end": 1.5,
+          "nonconstant": true
+        },
+        {
+          "node": 5,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 37,
+          "start": 0.0,
+          "end": 1.5,
+          "nonconstant": true
+        },
+        {
+          "node": 6,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 37,
+          "start": 0.0,
+          "end": 1.5,
+          "nonconstant": true
+        },
+        {
+          "node": 7,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 37,
+          "start": 0.0,
+          "end": 1.5,
+          "nonconstant": true
+        },
+        {
+          "node": 8,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 37,
+          "start": 0.0,
+          "end": 1.5,
+          "nonconstant": true
+        },
+        {
+          "node": 9,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 37,
+          "start": 0.0,
+          "end": 1.5,
+          "nonconstant": true
+        },
+        {
+          "node": 10,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 37,
+          "start": 0.0,
+          "end": 1.5,
+          "nonconstant": true
+        },
+        {
+          "node": 11,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 37,
+          "start": 0.0,
+          "end": 1.5,
+          "nonconstant": true
+        },
+        {
+          "node": 12,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 37,
+          "start": 0.0,
+          "end": 1.5,
+          "nonconstant": true
+        },
+        {
+          "node": 13,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 37,
+          "start": 0.0,
+          "end": 1.5,
+          "nonconstant": true
+        },
+        {
+          "node": 14,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 37,
+          "start": 0.0,
+          "end": 1.5,
+          "nonconstant": true
+        },
+        {
+          "node": 15,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 37,
+          "start": 0.0,
+          "end": 1.5,
+          "nonconstant": true
+        },
+        {
+          "node": 16,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 37,
+          "start": 0.0,
+          "end": 1.5,
+          "nonconstant": true
+        },
+        {
+          "node": 17,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 37,
+          "start": 0.0,
+          "end": 1.5,
+          "nonconstant": true
+        },
+        {
+          "node": 18,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 37,
+          "start": 0.0,
+          "end": 1.5,
+          "nonconstant": true
+        },
+        {
+          "node": 19,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 37,
+          "start": 0.0,
+          "end": 1.5,
+          "nonconstant": false
+        },
+        {
+          "node": 20,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 37,
+          "start": 0.0,
+          "end": 1.5,
+          "nonconstant": true
+        },
+        {
+          "node": 21,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 37,
+          "start": 0.0,
+          "end": 1.5,
+          "nonconstant": true
+        },
+        {
+          "node": 22,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 37,
+          "start": 0.0,
+          "end": 1.5,
+          "nonconstant": true
+        },
+        {
+          "node": 23,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 37,
+          "start": 0.0,
+          "end": 1.5,
+          "nonconstant": false
+        },
+        {
+          "node": 24,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 37,
+          "start": 0.0,
+          "end": 1.5,
+          "nonconstant": true
+        },
+        {
+          "node": 25,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 37,
+          "start": 0.0,
+          "end": 1.5,
+          "nonconstant": true
+        },
+        {
+          "node": 26,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 37,
+          "start": 0.0,
+          "end": 1.5,
+          "nonconstant": true
+        },
+        {
+          "node": 27,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 37,
+          "start": 0.0,
+          "end": 1.5,
+          "nonconstant": false
+        },
+        {
+          "node": 28,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 37,
+          "start": 0.0,
+          "end": 1.5,
+          "nonconstant": true
+        },
+        {
+          "node": 29,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 37,
+          "start": 0.0,
+          "end": 1.5,
+          "nonconstant": true
+        },
+        {
+          "node": 30,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 37,
+          "start": 0.0,
+          "end": 1.5,
+          "nonconstant": true
+        },
+        {
+          "node": 31,
+          "path": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 37,
+          "start": 0.0,
+          "end": 1.5,
+          "nonconstant": false
+        },
+        {
+          "node": 0,
+          "path": "translation",
+          "interpolation": "LINEAR",
+          "keys": 37,
+          "start": 0.0,
+          "end": 1.5,
+          "nonconstant": true
+        }
+      ],
+      "duration": 1.5
+    }
+  ],
+  "primitives": [
+    {
+      "vertices": 99729,
+      "position_bounds": [
+        [
+          -0.06804630905389786,
+          0.0,
+          -0.26270103454589844
+        ],
+        [
+          0.06851427257061005,
+          0.3149574100971222,
+          0.24885427951812744
+        ]
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "JOINTS_0",
+        "WEIGHTS_0",
+        "TEXCOORD_0",
+        "COLOR_0"
+      ],
+      "mode": 4,
+      "weight_sum_error_max": 2.220446049250313e-16
+    },
+    {
+      "vertices": 1348,
+      "position_bounds": [
+        [
+          -0.03821849822998047,
+          0.25670886039733887,
+          0.21465885639190674
+        ],
+        [
+          0.03821849822998047,
+          0.28045886754989624,
+          0.2384088635444641
+        ]
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "JOINTS_0",
+        "WEIGHTS_0",
+        "TEXCOORD_0"
+      ],
+      "mode": 4,
+      "weight_sum_error_max": 0.0
+    },
+    {
+      "vertices": 602,
+      "position_bounds": [
+        [
+          -0.011226458474993706,
+          0.2420932650566101,
+          0.23391328752040863
+        ],
+        [
+          0.011226458474993706,
+          0.2553643584251404,
+          0.24929828941822052
+        ]
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "JOINTS_0",
+        "WEIGHTS_0"
+      ],
+      "mode": 4,
+      "weight_sum_error_max": 0.0
+    },
+    {
+      "vertices": 800,
+      "position_bounds": [
+        [
+          -0.07724248617887497,
+          0.21717210114002228,
+          0.23033477365970612
+        ],
+        [
+          0.07724248617887497,
+          0.24688133597373962,
+          0.2540796101093292
+        ]
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "JOINTS_0",
+        "WEIGHTS_0"
+      ],
+      "mode": 4,
+      "weight_sum_error_max": 0.0
+    },
+    {
+      "vertices": 2260,
+      "position_bounds": [
+        [
+          -0.03999200090765953,
+          0.006093883886933327,
+          -0.15738444030284882
+        ],
+        [
+          0.03999200090765953,
+          0.008293883875012398,
+          0.09844470024108887
+        ]
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "JOINTS_0",
+        "WEIGHTS_0",
+        "TEXCOORD_0"
+      ],
+      "mode": 4,
+      "weight_sum_error_max": 0.0
+    }
+  ],
+  "integrated_with_agent": false,
+  "visual_animation_quality_verified": false,
+  "note": "Source rig and animation inventory only. Donor skin weights are not transferable by vertex index to AnimalLift."
+}

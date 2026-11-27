@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "profile": "auto",
+  "subjects": [
+    {"id": "cat", "photo": "/data/codex-research/quadruped-animallift-20261126/inputs/cat_original.jpg"},
+    {"id": "dog", "photo": "/data/codex-research/quadruped-animallift-20261126/inputs/dog_original.jpg"}
+  ]
+}

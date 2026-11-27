@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "generateanimal3d"
+version = "0.2.0"
+description = "Durable research agent for photo-to-rigged quadruped assets"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+render = ["Pillow>=10,<13"]
+
+[project.scripts]
+generateanimal3d = "generateanimal3d.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["generateanimal3d", "generateanimal3d.workers"]
+
+[tool.setuptools.package-data]
+generateanimal3d = ["workers/*.py"]

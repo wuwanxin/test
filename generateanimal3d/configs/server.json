@@ -1,0 +1,33 @@
+{
+  "runs_dir": "/data/wuwx/generateanimal3d/runs",
+  "stage_timeout_seconds": 900,
+  "gpu": {"allowed": [0, 1, 2, 3, 4, 5, 6, 7], "minimum_free_mib": 12000, "wait_seconds": 0, "lock_dir": "/data/wuwx/generateanimal3d/.locks"},
+  "preset_registry": "/data/wuwx/generateanimal3d/configs/presets.json",
+  "animallift": {
+    "base": "/data/codex-research/animallift-pet-20261126",
+    "python": "/data/codex-research/animallift-pet-20261126/env/bin/python",
+    "source": "/data/codex-research/animallift-pet-20261126/source/AnimalLift-5d364cfc06d65e18cfa18f94a5883641075d862f",
+    "checkpoint": "/data/codex-research/animallift-pet-20261126/models/latest.pt",
+    "vae": "/data/codex-research/animallift-pet-20261126/models/sd-vae",
+    "hf_home": "/data/codex-research/animallift-pet-20261126/hf-cache"
+  },
+  "mobile_sam": {
+    "source": "/data/codex-research/quadruped-animallift-20261126/mobile-sam-source",
+    "checkpoint": "/data/codex-research/quadruped-animallift-20261126/references/mobile_sam.pt",
+    "detector_checkpoint": "/data/wuwx/generateanimal3d/resources/models/ssdlite320_mobilenet_v3_large_coco-a79551df.pth"
+  },
+  "tokenrig": {
+    "python": "/data/codex-research/skintokens-pet-20261126/env/bin/python",
+    "source": "/data/codex-research/skintokens-pet-20261126/pinned-source"
+  },
+  "blender": "/data/codex-research/animallift-pet-20261126/blender/blender-4.2.0-linux-x64/blender",
+  "gltf_validator_script": "/data/wuwx/generateanimal3d/tools/validate_gltf.cjs",
+  "gltf_validator_module": "/data/wuwx/generateanimal3d/resources/gltf-validator",
+  "tressfx_exporter": "/data/codex-research/animallift-pet-20261126/runtime/tressfx_blender_export.py",
+  "fox_preset": "/data/codex-research/quadruped-animallift-20261126/references/Fox.glb",
+  "renderer": {
+    "resources": "/data/wuwx/generateanimal3d/resources/godot",
+    "addon": "/data/wuwx/generateanimal3d/resources/tressfx"
+  },
+  "vision": {"endpoint": null, "model": null, "api_key_env": "GANIMAL_VISION_API_KEY"}
+}

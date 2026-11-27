@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.locks/
+runs/
+worker-runs*/
+.godot/
+*.import
+build/
+dist/
+resources/models/
+resources/*.pth
+resources/tressfx/
+*.egg-info/
