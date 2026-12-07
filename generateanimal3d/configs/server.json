@@ -16,6 +16,43 @@
     "checkpoint": "/data/codex-research/quadruped-animallift-20261126/references/mobile_sam.pt",
     "detector_checkpoint": "/data/wuwx/generateanimal3d/resources/models/ssdlite320_mobilenet_v3_large_coco-a79551df.pth"
   },
+  "model_build": {
+    "classification": {"minimum_score": 0.5, "minimum_margin": 0.15},
+    "reference_obj": "/data/codex-research/animallift-pet-20261126/source/AnimalLift-5d364cfc06d65e18cfa18f94a5883641075d862f/assets/reference.obj",
+    "smal_parameters": "/data/wuwx/generateanimal3d/studies/smal-dog-calibration-20261201/inputs/barc.pkl",
+    "geostyle": {
+      "source": "/data/wuwx/generateanimal3d/studies/geostyle-20261130/pinned/GeoStyle-bfe9aedecd81baba0d67bcc2fe61c5a18239bcbf",
+      "model": "/data/codex-research/character-benchmark-20261126/models/sdxl_bundle/sdxl",
+      "model_version": "stabilityai/stable-diffusion-xl-base-1.0",
+      "dependencies": "/data/wuwx/generateanimal3d/studies/geostyle-20261130/deps",
+      "tool_bin": "/data/wuwx/generateanimal3d/studies/m07-weights-20261130/deps-unirig/bin",
+      "torch_extensions": "/data/wuwx/generateanimal3d/studies/geostyle-20261130/torch-extensions",
+      "timeout_seconds": 2400
+    },
+    "breeds": {
+      "corgi": {
+        "species": "dog", "version": "corgi-lora-v2", "dataset": "corgi-breed-photos-v2",
+        "weights": "/data/wuwx/generateanimal3d/studies/geostyle-20261130/corgi-lora-v2-evaluation/lora/pytorch_lora_weights.safetensors",
+        "sha256": "0b272a08a3aa07ef6aa241e78a18cec9d6f7b94587a902d2575511823a7ea28c",
+        "prompt": "A TOK corgi dog, standing on four short legs, long low body",
+        "steps": 480, "regularization_weight": 0.1,
+        "joint_calibration": "/data/wuwx/generateanimal3d/studies/smal-dog-calibration-20261201/paw-anchors.json",
+        "skin_method": "unirig_smal"
+      }
+    },
+    "skinning": {
+      "method": "smal",
+      "regional_mix": 0.5,
+      "unirig": {
+        "python": "/data/codex-research/skintokens-pet-20261126/env/bin/python",
+        "source": "/data/wuwx/generateanimal3d/studies/m07-weights-20261130/source/UniRig-main",
+        "config": "/data/wuwx/generateanimal3d/studies/m07-weights-20261130/configs/unirig-skin.yaml",
+        "weights": "/data/wuwx/generateanimal3d/studies/m07-weights-20261130/weights/unirig-inference.ckpt",
+        "sha256": "471ba0517e41f69edeb0f5fc7410aa22e229d8232b11874528fec57860482eed",
+        "dependency_root": "/data/wuwx/generateanimal3d/studies/m07-weights-20261130"
+      }
+    }
+  },
   "tokenrig": {
     "python": "/data/codex-research/skintokens-pet-20261126/env/bin/python",
     "source": "/data/codex-research/skintokens-pet-20261126/pinned-source"

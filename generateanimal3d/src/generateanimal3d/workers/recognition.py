@@ -8,7 +8,8 @@ from generateanimal3d.routing import classify, candidates, RoutingError
 from generateanimal3d.storage import read, write
 
 torch.set_num_threads(8)
-catalog = read(B / "references/preset-registry.json")
+standard = TASK["schema_version"] == 3
+catalog = CONFIG["model_build"] if standard else read(B / "references/preset-registry.json")
 model = ssdlite320_mobilenet_v3_large(weights=None, weights_backbone=None)
 model.load_state_dict(torch.load(CONFIG["mobile_sam"]["detector_checkpoint"], map_location="cpu", weights_only=True))
 model = model.cuda().eval()
@@ -65,10 +66,12 @@ try:
         declared = subject.get("species", "auto")
         if declared != "auto" and declared != recognized["species"]:
             raise RoutingError("SPECIES_MISMATCH", "Declared category conflicts with model recognition", subject=subject["id"], declared=declared, recognized=recognized)
-        available = candidates(catalog, recognized["species"], subject.get("preset"))
-        subjects.append({"id": subject["id"], **recognized, "recognition_roi": region,
-                         "detection_attempts": attempts, "manual_prompt_used": False,
-                         "candidate_presets": [p["id"] for p in available], "breed_recognized": False})
+        entry = {"id": subject["id"], **recognized, "recognition_roi": region,
+                 "detection_attempts": attempts, "manual_prompt_used": False, "breed_recognized": False}
+        if not standard:
+            available = candidates(catalog, recognized["species"], subject.get("preset"))
+            entry["candidate_presets"] = [p["id"] for p in available]
+        subjects.append(entry)
     write(B / "reports/recognition.json", {"passed": True, "model": "torchvision SSDLite320 COCO", "subjects": subjects})
 except RoutingError as exc:
     write(B / "reports/recognition-failure.json", {"code": exc.code, "message": str(exc), "details": exc.details, "completed_subjects": subjects})
