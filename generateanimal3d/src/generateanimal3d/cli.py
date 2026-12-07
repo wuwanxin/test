@@ -2,11 +2,16 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from . import agent, workflow
+from . import agent, model_build, workflow
 from .storage import read
 
 
 def doctor(config):
+    if "model_build" in config:
+        paths = model_build.dependencies(config)
+        return {"passed": all(Path(path).exists() for path in paths.values()),
+                "workflow": model_build.MODULES,
+                "dependencies": {name: {"path": path, "exists": Path(path).exists()} for name, path in paths.items()}}
     paths = {"animal_python": config["animallift"]["python"], "animal_source": config["animallift"]["source"],
              "animal_checkpoint": config["animallift"]["checkpoint"], "animal_vae": config["animallift"]["vae"],
              "sam_source": config["mobile_sam"]["source"], "sam_checkpoint": config["mobile_sam"]["checkpoint"],
@@ -30,7 +35,7 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     d = sub.add_parser("doctor"); d.add_argument("--config", required=True)
     s = sub.add_parser("submit"); s.add_argument("--config", required=True); s.add_argument("--spec", required=True); s.add_argument("--run", action="store_true")
-    r = sub.add_parser("resume"); r.add_argument("job"); r.add_argument("--until", choices=agent.STAGES)
+    r = sub.add_parser("resume"); r.add_argument("job"); r.add_argument("--until", choices=tuple(dict.fromkeys((*agent.STAGES, *model_build.MODULES))))
     st = sub.add_parser("status"); st.add_argument("job")
     args = parser.parse_args()
     try:
@@ -50,7 +55,7 @@ def main():
         else:
             state = read(Path(args.job) / "state.json")
             print(json.dumps({"id": state["id"], "status": state["status"], "stages": {
-                k: {f: v.get(f) for f in ("status", "attempts", "error", "error_code")} for k, v in state["stages"].items()}}, ensure_ascii=False, indent=2))
+                k: {f: v.get(f) for f in ("module", "status", "attempts", "error", "error_code") if f in v} for k, v in state["stages"].items()}}, ensure_ascii=False, indent=2))
         return 0
     except Exception as exc:
         print(f"ERROR {type(exc).__name__}: {exc}", file=sys.stderr)

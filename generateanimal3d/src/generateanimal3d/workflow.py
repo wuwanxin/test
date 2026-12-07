@@ -6,7 +6,7 @@ import sys
 import uuid
 from pathlib import Path
 from . import __version__
-from . import agent, adapters, rendering, bindings
+from . import agent, adapters, rendering, bindings, model_build
 from .routing import freeze_catalog, RoutingError
 from .contracts import ID, validate_spec
 from .storage import canonical, digest, inside, inventory, lock, read, verify, write
@@ -17,6 +17,8 @@ def now():
 
 
 def implementation(stage, task):
+    if task["schema_version"] == 3:
+        return model_build.implementation(stage)
     package = Path(__file__).parent
     workers = {"recognition": ["recognition.py"], "matching": ["matching.py"], "segmentation": ["segmentation.py"], "reconstruction": ["generate.py"],
         "rigging": ["prepare_rig.py", "gltf_io.py"], "skinning": ["run_template_tokenrig.py"],
@@ -50,9 +52,14 @@ def create(config_path, spec_path):
         shutil.copyfile(source, target)
         item["photo"] = target.relative_to(root).as_posix()
         item["source_sha256"] = digest(target)
-    catalog = freeze_catalog(root, config["preset_registry"])
-    task = {"schema_version": 2, "id": job_id, "job_dir": str(root), "created_at": now(),
-            "version": __version__, "config": config, "spec": spec, "plan": agent.plan(spec),
+    if "model_build" in config:
+        model_build.freeze(root, config, spec)
+        schema, plan = 3, list(model_build.MODULES.values())
+    else:
+        freeze_catalog(root, config["preset_registry"])
+        schema, plan = 2, agent.plan(spec)
+    task = {"schema_version": schema, "id": job_id, "job_dir": str(root), "created_at": now(),
+            "version": __version__, "config": config, "spec": spec, "plan": plan,
             "reference_artifacts": inventory(root, [p for p in (root / "references").iterdir() if p.is_file()])}
     write(root / "task.json", task)
     write(root / "state.json", {"id": job_id, "status": "queued", "stages": {}, "events": []})
@@ -76,6 +83,8 @@ def stage_outputs(root, stage):
 
 
 def dispatch(stage, root, task):
+    if task["schema_version"] == 3:
+        return model_build.dispatch(stage, root, task)
     config = task["config"]
     path = root / "task.json"
     if stage == "rendering":
@@ -121,7 +130,8 @@ def run(root, only_until=None):
     root = Path(root).resolve()
     with lock(root / ".task.lock"):
         task = read(root / "task.json")
-        if task.get("schema_version") != 2:
+        schema = task.get("schema_version")
+        if schema not in (2, 3):
             raise RoutingError("LEGACY_TASK", "Historical Fox task preserved; submit a new task for strict preset matching")
         if Path(task["job_dir"]).resolve() != root:
             raise ValueError("Task belongs to a different directory")
@@ -131,22 +141,34 @@ def run(root, only_until=None):
             if digest(inside(root, item["photo"])) != item["source_sha256"]:
                 raise ValueError("Original input was modified; submit a new task")
         if not verify(root, task["reference_artifacts"]):
-            raise RoutingError("PRESET_ASSET_INVALID", "Frozen preset registry or reference asset was modified")
+            code = "REFERENCE_ASSET_INVALID" if schema == 3 else "PRESET_ASSET_INVALID"
+            raise RoutingError(code, "A frozen reference asset was modified")
+        stages = tuple(model_build.MODULES) if schema == 3 else agent.STAGES
+        if only_until is not None and only_until not in stages:
+            raise ValueError(f"{only_until} is outside this task's workflow")
         state = read(root / "state.json")
         state["status"] = "running"
         write(root / "state.json", state)
-        dependency = canonical({"task": task, "version": __version__})
+        task_hash = canonical({"task": task, "version": __version__})
+        dependency = task_hash
+        evidence = {}
         invalidated = False
-        for stage in agent.STAGES:
+        for stage in stages:
             entry = state["stages"].get(stage, {})
+            if schema == 3:
+                dependency = canonical({"task": task_hash, "inputs": {key: evidence[key]
+                                                                    for key in model_build.INPUT_STAGES[stage]}})
             fingerprint = canonical({"stage": stage, "dependency": dependency, "implementation": implementation(stage, task)})
             if not invalidated and entry.get("status") == "completed" and entry.get("fingerprint") == fingerprint and verify(root, entry.get("artifacts", [])):
                 print(f"SKIP {stage} (verified)", flush=True)
             else:
-                invalidated = True
                 # A committed previous manifest is evidence only when every hash is valid.
-                index = agent.STAGES.index(stage)
-                for later in agent.STAGES[index + 1:]:
+                if schema == 3:
+                    affected = model_build.descendants(stage)
+                else:
+                    invalidated = True
+                    affected = stages[stages.index(stage) + 1:]
+                for later in affected:
                     state["stages"].pop(later, None)
                 if stage == "rendering" and entry.get("fingerprint") != fingerprint:
                     for name in ("render_request.json", "render_result", "render_submission", "render_project", "render_package.zip"):
@@ -156,6 +178,8 @@ def run(root, only_until=None):
                         elif p.exists():
                             p.unlink()
                 entry = {"status": "running", "attempts": 0, "fingerprint": fingerprint, "started_at": now()}
+                if schema == 3:
+                    entry["module"] = model_build.MODULES[stage]
                 state["stages"][stage] = entry
                 while True:
                     entry["attempts"] += 1
@@ -170,7 +194,7 @@ def run(root, only_until=None):
                             write(root / "state.json", state)
                             print("WAITING Godot rendering worker", flush=True)
                             return state
-                        paths = stage_outputs(root, stage)
+                        paths = model_build.outputs(root, stage, task) if schema == 3 else stage_outputs(root, stage)
                         if not paths:
                             raise RuntimeError("Stage produced no artifacts")
                         entry.update(status="completed", completed_at=now(), artifacts=inventory(root, paths))
@@ -190,12 +214,13 @@ def run(root, only_until=None):
                         write(root / "state.json", state)
                         raise
             dependency = canonical({"fingerprint": fingerprint, "artifacts": entry["artifacts"]})
+            evidence[stage] = dependency
             write(root / "state.json", state)
             if stage == only_until:
                 state["status"] = "checkpoint"
                 write(root / "state.json", state)
                 return state
-        state["status"] = "completed_with_findings"
+        state["status"] = "completed" if schema == 3 else "completed_with_findings"
         state["completed_at"] = now()
         write(root / "state.json", state)
         return state
