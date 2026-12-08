@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from '/vendor/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from '/vendor/examples/jsm/loaders/GLTFLoader.js';
+import { Groom } from './groom.js';
 
 export class ModelViewer {
   constructor(element) {
@@ -15,6 +16,8 @@ export class ModelViewer {
     this.element.appendChild(this.renderer.domElement);
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
     this.controls.enableDamping = true;
+    this.needsRender = true;
+    this.controls.addEventListener("change", () => { this.needsRender = true; });
     this.scene.add(new THREE.HemisphereLight(0xffffff, 0x6e7e8c, 2.2));
     const key = new THREE.DirectionalLight(0xffebd9, 2.8);
     key.position.set(4, 6, 3);
@@ -32,9 +35,15 @@ export class ModelViewer {
     this.renderer.setAnimationLoop(() => {
       const delta = Math.min(this.clock.getDelta(), .05);
       if (this.element.hidden) return;
-      if (this.playing) this.mixer.update(delta);
+      if (this.playing) {
+        this.mixer.update(delta);
+        if (this.groom?.lines.visible) this.updateGroom();
+      }
       this.controls.update();
-      this.renderer.render(this.scene, this.camera);
+      if (this.playing || this.needsRender) {
+        this.renderer.render(this.scene, this.camera);
+        this.needsRender = false;
+      }
     });
   }
 
@@ -44,6 +53,7 @@ export class ModelViewer {
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(width, height);
+    this.needsRender = true;
   }
 
   async load(url) {
@@ -55,6 +65,10 @@ export class ModelViewer {
       return null;
     }
     this.object = gltf.scene;
+    this.body = null;
+    this.object.traverse(node => {
+      if (node.isSkinnedMesh && !this.body) this.body = node;
+    });
     this.scene.add(this.object);
     const box = new THREE.Box3().setFromObject(this.object);
     const size = box.getSize(new THREE.Vector3());
@@ -91,12 +105,15 @@ export class ModelViewer {
   clearScene() {
     this.playing = false;
     if (!this.object) return;
+    this.groom?.dispose();
+    this.groom = null;
     this.mixer.stopAllAction();
     this.mixer.uncacheRoot(this.object);
     this.scene.remove(this.object, this.skeleton);
     this.disposeObject(this.object);
     this.disposeObject(this.skeleton);
     this.object = null;
+    this.body = null;
     this.action = null;
     this.frame = null;
   }
@@ -113,10 +130,38 @@ export class ModelViewer {
     this.camera.updateProjectionMatrix();
     this.controls.maxDistance = length * 12;
     this.controls.update();
+    this.needsRender = true;
   }
 
   showSkeleton(visible) {
     if (this.skeleton) this.skeleton.visible = visible && this.hasSkeleton;
+    this.needsRender = true;
+  }
+
+  async loadGroom(url, visible) {
+    const request = this.request;
+    if (!this.body) return false;
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Unable to load web groom");
+    const data = await response.arrayBuffer();
+    if (request !== this.request) return false;
+    this.scene.updateMatrixWorld(true);
+    this.groom = new Groom(this.body, data);
+    this.groom.lines.visible = visible;
+    this.needsRender = true;
+    return true;
+  }
+
+  updateGroom() {
+    this.scene.updateMatrixWorld(true);
+    this.groom.update();
+  }
+
+  showGroom(visible) {
+    if (!this.groom) return;
+    this.groom.lines.visible = visible;
+    if (visible) this.updateGroom();
+    this.needsRender = true;
   }
 
   togglePlayback() {

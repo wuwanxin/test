@@ -46,6 +46,7 @@ MEDIA = {
     "bundle": ("character-assets.zip", "application/zip"),
     "video": ("generated.mp4", "video/mp4"),
     "prepared": ("prepared/pet.png", "image/png"),
+    "groom": ("web-hair.bin", "application/octet-stream"),
 }
 log = logging.getLogger(__name__)
 
@@ -81,6 +82,17 @@ def work_path(directory, job):
     return directory / "workflow" / run if run else None
 
 
+def prepare_web_groom(package, glb, directory, blender):
+    groom = directory / MEDIA["groom"][0]
+    adapters.execute(
+        [blender, "--background", "--factory-startup", "--python-exit-code", "1",
+         "--python", WEB / "encode_groom.py", "--", package, glb, groom],
+        directory / "web-hair.log", timeout=180,
+    )
+    if not groom.is_file():
+        raise RuntimeError("Missing Web groom output")
+
+
 def run_model(directory, job):
     run = work_path(directory, job)
     if run is None:
@@ -98,6 +110,14 @@ def run_model(directory, job):
     if result["status"] != "completed":
         raise RuntimeError("Workflow did not finish")
     package = run / "exports/pet"
+    modify(directory, web_groom="running")
+    try:
+        prepare_web_groom(package, package / "character.glb", directory, read(CONFIG)["blender"])
+    except Exception:
+        log.exception("Web groom conversion %s failed", directory.name)
+        modify(directory, web_groom="failed")
+    else:
+        modify(directory, web_groom="completed")
     with zipfile.ZipFile(directory / "character-assets.tmp", "w", compression=zipfile.ZIP_DEFLATED) as archive:
         for source in sorted(package.iterdir()):
             if source.is_file():
@@ -128,6 +148,8 @@ def public_job(directory):
     state = read(state_path) if state_path and state_path.is_file() else {}
     stages = {name: {"status": entry.get("status"), "error_code": entry.get("error_code")}
               for name, entry in state.get("stages", {}).items()}
+    if is_model and job.get("web_groom"):
+        stages["web_groom"] = {"status": job["web_groom"], "error_code": None}
     if is_model and run and stages.get("refinement", {}).get("status") == "completed":
         report = run / "reports/refinement.json"
         if report.is_file() and any(entry.get("applied") is False for entry in read(report).get("subjects", [])):
@@ -136,7 +158,8 @@ def public_job(directory):
     if run:
         paths["prepared"] = run / MEDIA["prepared"][0]
     if job["status"] == "completed":
-        paths.update({"model": run / MEDIA["model"][0], "bundle": directory / MEDIA["bundle"][0]} if is_model
+        paths.update({"model": run / MEDIA["model"][0], "bundle": directory / MEDIA["bundle"][0],
+                      "groom": directory / MEDIA["groom"][0]} if is_model
                      else {"video": directory / MEDIA["video"][0]})
     result = {name: job[name] for name in ("id", "mode", "status", "created", "updated", "breed")}
     code = next((entry["error_code"] for entry in stages.values() if entry["error_code"]), None)
@@ -298,7 +321,8 @@ def job_file(request: Request, identifier: str, kind: str):
 def sample_file(animal: str, kind: str):
     names = {"model-photo": ("model-photo.jpg", "image/jpeg"), "model-poster": ("model-poster.jpg", "image/jpeg"),
              "video-photo": ("video-photo.jpg", "image/jpeg"), "video-poster": ("video-poster.jpg", "image/jpeg"),
-             "model": ("character.glb", "model/gltf-binary"), "video": ("generated.mp4", "video/mp4")}
+             "model": ("character.glb", "model/gltf-binary"), "video": ("generated.mp4", "video/mp4"),
+             "groom": MEDIA["groom"]}
     if animal not in ("corgi", "longhair") or kind not in names:
         raise HTTPException(404)
     name, mime = names[kind]

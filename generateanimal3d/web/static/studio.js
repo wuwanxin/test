@@ -2,7 +2,8 @@ const get = id => document.getElementById(id);
 const choices = {
   model: {name: "生成 3D 资产", library: "资产", sampleTitle: "示例角色", stages: {
     recognition: "识别宠物", segmentation: "照片预处理", reconstruction: "模型生成", refinement: "体型精修",
-    compatibility: "网格兼容检查", rigging: "关节定位", skinning: "蒙皮", fur: "毛发适配", export: "角色导出"
+    compatibility: "网格兼容检查", rigging: "关节定位", skinning: "蒙皮", fur: "毛发适配", export: "角色导出",
+    web_groom: "网页毛发"
   }},
   video: {name: "生成视频", library: "视频", sampleTitle: "示例视频", stages: {
     preparation: "照片预处理", video: "视频生成", encoding: "视频导出"
@@ -17,6 +18,7 @@ let viewer;
 let mediaKey;
 let revision = 0;
 let showBones = false;
+let showGroom = true;
 let photoUrl;
 let submitting = false;
 const video = get("video");
@@ -111,6 +113,7 @@ async function renderMedia(job) {
   const sample = !job && states[mode].sample;
   const files = job?.files || {};
   const modelUrl = files.model || (sample && mode === "model" ? "/samples/" + sample + "/model" : "");
+  const groomUrl = files.groom || (sample && mode === "model" ? "/samples/" + sample + "/groom" : "");
   const videoUrl = files.video || (sample && mode === "video" ? "/samples/" + sample + "/video" : "");
   const label = sample ? samples[sample] + "示例" : job ? (labels[job.status] || "") : "";
   get("scene-status").textContent = label;
@@ -122,12 +125,13 @@ async function renderMedia(job) {
     download.download = mode === "video" ? "pet.mp4" : files.bundle ? "character-assets.zip" : "character.glb";
     download.textContent = mode === "video" ? "下载 MP4" : files.bundle ? "下载角色资产包" : "下载示例 GLB";
   }
-  const key = mode + ":" + (modelUrl || videoUrl || job?.status || "");
+  const key = mode + ":" + (modelUrl || videoUrl || job?.status || "") + ":" + groomUrl;
   if (mediaKey === key) return;
   mediaKey = key;
   const current = ++revision;
   video.pause();
   get("play").hidden = true;
+  get("groom").hidden = true;
   get("reset-view").hidden = true;
   get("viewer-help").textContent = "";
   get("viewport").hidden = true;
@@ -162,6 +166,17 @@ async function renderMedia(job) {
     get("play").textContent = "播放跑步";
     get("reset-view").hidden = false;
     get("viewer-help").textContent = "拖动旋转 · 滚动缩放";
+    if (groomUrl) {
+      try {
+        const loaded = await viewer.loadGroom(groomUrl, showGroom);
+        if (current === revision && loaded) get("groom").hidden = false;
+      } catch (error) {
+        if (current === revision) get("viewer-help").textContent = "毛发暂不可用 · 可拖动旋转模型";
+        console.warn(error);
+      }
+    } else if (job?.stages.web_groom?.status === "failed") {
+      get("viewer-help").textContent = "毛发暂不可用 · 可拖动旋转模型";
+    }
   } catch (error) {
     if (current !== revision) return;
     console.error(error);
@@ -261,6 +276,11 @@ for (const key of ["appearance", "skeleton"]) get(key).addEventListener("click",
   viewer?.showSkeleton(showBones);
 });
 get("play").addEventListener("click", () => { get("play").textContent = viewer.togglePlayback() ? "暂停" : "播放跑步"; });
+get("groom").addEventListener("click", () => {
+  showGroom = !showGroom;
+  get("groom").setAttribute("aria-pressed", String(showGroom));
+  viewer?.showGroom(showGroom);
+});
 get("reset-view").addEventListener("click", () => viewer?.reset());
 photo.addEventListener("change", () => { takePhoto(photo.files[0]); photo.value = ""; });
 get("drop-zone").addEventListener("dragover", event => event.preventDefault());
