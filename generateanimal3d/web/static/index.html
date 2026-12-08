@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#151b20">
+  <title>宠物创作工作台</title>
+  <link rel="stylesheet" href="/assets/studio.css">
+  <script type="importmap">{"imports":{"three":"/vendor/build/three.module.min.js"}}</script>
+  <script type="module" src="/assets/studio.js"></script>
+</head>
+<body>
+  <div id="pet-3d-studio">
+    <header class="bar">
+      <span class="mark" aria-hidden="true">◈</span>
+      <span class="brand">宠物创作工作台</span>
+      <span class="mode">内网演示</span>
+    </header>
+    <div class="workspace">
+      <nav class="mode-rail" aria-label="选择生成类型">
+        <button type="button" data-mode="video" aria-pressed="false"><span class="rail-icon" aria-hidden="true">▶</span>生成视频</button>
+        <button type="button" data-mode="model" aria-pressed="true"><span class="rail-icon" aria-hidden="true">◇</span>生成 3D 资产</button>
+      </nav>
+      <aside class="left" aria-label="生成设置">
+        <header class="section-head"><h2 id="task-title">生成 3D 资产</h2></header>
+        <form id="generate-form">
+          <div class="form">
+            <h3>输入照片</h3>
+            <label class="upload" id="drop-zone">
+              <img id="input-photo" alt="输入宠物照片" hidden>
+              <span class="upload-title">选择或拖入照片</span>
+              <span class="upload-caption" id="photo-name">JPG、PNG、WebP · 最大 10 MB</span>
+              <input type="file" name="photo" id="photo" accept="image/jpeg,image/png,image/webp">
+            </label>
+            <button type="button" class="sample-source" id="use-sample" hidden>用示例照片生成</button>
+            <label id="breed-field" class="field">体型精修
+              <select name="breed"><option value="">使用原始生成体型</option><option value="corgi">柯基</option></select>
+            </label>
+            <label id="prompt-field" class="field" hidden>动作描述 <span class="muted">可选</span>
+              <textarea name="prompt" rows="3" maxlength="600" placeholder="例如，轻轻转头看向镜头，自然眨眼"></textarea>
+            </label>
+            <p class="error" id="submit-error" role="alert" hidden></p>
+          </div>
+          <section class="steps" aria-label="生成进度">
+            <div class="step-header"><h3>生成进度</h3><span class="muted" id="job-state" aria-live="polite"></span></div>
+            <ol id="stage-list"></ol>
+          </section>
+          <div class="submit"><button type="submit" class="primary" id="generate">生成 3D 资产</button></div>
+        </form>
+      </aside>
+      <main class="viewer" aria-label="结果预览">
+        <div class="view-head">
+          <h2 id="video-title" hidden>视频预览</h2>
+          <div class="view-buttons" id="model-views" role="group" aria-label="模型视图">
+            <button type="button" id="appearance" aria-pressed="true">模型外观</button>
+            <button type="button" id="skeleton" aria-pressed="false">骨架</button>
+          </div>
+          <span class="muted" id="result-kind"></span>
+        </div>
+        <div class="stage">
+          <span class="scene-state" id="scene-status"></span>
+          <div id="viewport" hidden aria-label="可旋转的 3D 模型"></div>
+          <video id="video" controls playsinline preload="metadata" hidden></video>
+          <div class="empty" id="empty"><p id="empty-message">选择一个示例，或上传照片开始生成。</p></div>
+        </div>
+        <div class="view-foot">
+          <div class="play-group">
+            <button type="button" id="play" hidden>播放跑步</button>
+            <button type="button" id="reset-view" hidden>重置视角</button>
+            <span class="muted" id="viewer-help"></span>
+          </div>
+          <a class="download" id="download" hidden>下载</a>
+        </div>
+      </main>
+      <aside class="right" aria-label="资产与任务">
+        <div class="section-head" role="group" aria-label="结果面板">
+          <button type="button" data-panel="library" aria-pressed="true" id="library-label">资产</button>
+          <button type="button" data-panel="properties" aria-pressed="false">属性</button>
+        </div>
+        <section class="asset-panel" id="library">
+          <h3 id="samples-heading">示例角色</h3>
+          <div class="gallery" id="samples"></div>
+          <h3 id="history-title" hidden>我的任务</h3>
+          <div class="jobs" id="jobs"></div>
+        </section>
+        <section class="asset-panel" id="properties" hidden></section>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>

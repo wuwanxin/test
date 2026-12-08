@@ -3,6 +3,8 @@ __pycache__/
 .venv/
 .locks/
 runs/
+web-runs/
+web-deps/
 worker-runs*/
 .godot/
 *.import
