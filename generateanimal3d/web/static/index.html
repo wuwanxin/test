@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#151b20">
   <title>宠物创作工作台</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="/assets/studio.css?v=workbench-layout-20261209">
+  <link rel="stylesheet" href="/assets/studio.css?v=workbench-left-nav-20261209">
   <script type="importmap">{"imports":{"three":"/vendor/build/three.module.min.js"}}</script>
-  <script type="module" src="/assets/studio.js?v=workbench-layout-20261209"></script>
+  <script type="module" src="/assets/studio.js?v=workbench-left-nav-20261209"></script>
 </head>
 <body>
   <div id="pet-3d-studio">
@@ -22,8 +22,13 @@
         <button type="button" data-mode="video" aria-pressed="false"><span class="rail-icon" aria-hidden="true">▶</span>生成视频</button>
         <button type="button" data-mode="model" aria-pressed="true"><span class="rail-icon" aria-hidden="true">◇</span>3D 角色</button>
       </nav>
-      <aside class="left" aria-label="生成设置">
-        <header class="section-head"><h2 id="task-title">生成 3D 资产</h2></header>
+      <aside class="left" aria-label="角色操作">
+        <header class="section-head" id="video-settings-title" hidden><h2>生成视频</h2></header>
+        <nav class="page-menu" id="model-pages" aria-label="角色分页">
+          <button type="button" data-page="generate" aria-pressed="true">生成 3D 资产</button>
+          <button type="button" data-page="animation" aria-pressed="false">动画</button>
+          <button type="button" data-page="groom" aria-pressed="false">毛发</button>
+        </nav>
         <form id="generate-form">
           <div class="form">
             <h3>输入照片</h3>
@@ -71,17 +76,12 @@
       <main class="viewer" aria-label="结果预览">
         <div class="view-head">
           <h2 id="video-title" hidden>视频预览</h2>
-          <nav class="view-buttons" id="model-pages" aria-label="角色分页">
-            <button type="button" data-page="generate" aria-pressed="true">生成 3D 资产</button>
-            <button type="button" data-page="animation" aria-pressed="false">动画</button>
-            <button type="button" data-page="groom" aria-pressed="false">毛发</button>
-          </nav>
+          <span class="scene-state" id="scene-status">柯基 · 示例角色</span>
           <div class="view-buttons" id="model-views" role="group" aria-label="模型视图">
             <button type="button" id="skeleton" aria-pressed="false" disabled>显示骨架</button>
           </div>
         </div>
         <div class="stage">
-          <span class="scene-state" id="scene-status">柯基 · 示例角色</span>
           <img id="model-poster" src="/samples/corgi/model-poster" alt="柯基示例模型预览">
           <div id="viewport" hidden aria-label="可旋转的 3D 模型"></div>
           <video id="video" controls playsinline preload="metadata" hidden></video>

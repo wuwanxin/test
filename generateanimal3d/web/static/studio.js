@@ -11,7 +11,6 @@ const choices = {
 };
 const labels = {queued: "排队中", running: "进行中", completed: "已完成", failed: "失败", skipped: "已跳过"};
 const samples = {corgi: "柯基", longhair: "长毛条纹猫"};
-const pageTitles = {generate: "生成 3D 资产", animation: "动画", groom: "毛发"};
 const modelProgress = {
   "照片预处理": ["recognition", "segmentation"],
   "建模与绑骨": ["reconstruction", "refinement", "compatibility", "rigging", "skinning"],
@@ -269,7 +268,7 @@ function render() {
   const showGeneration = isVideo || modelPage === "generate";
   for (const button of document.querySelectorAll("[data-mode]")) button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
   for (const button of document.querySelectorAll("[data-page]")) button.setAttribute("aria-pressed", String(button.dataset.page === modelPage));
-  get("task-title").textContent = isVideo ? config.name : pageTitles[modelPage];
+  get("video-settings-title").hidden = !isVideo;
   get("generate").textContent = submitting ? "正在提交…" : isVideo ? config.name : "开始生成";
   get("generate").disabled = submitting;
   form.hidden = !showGeneration;

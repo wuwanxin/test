@@ -40,6 +40,12 @@
     #pet-3d-studio .right { border-left:1px solid var(--line); }
     #pet-3d-studio .section-head { padding:12px 13px; border-bottom:1px solid var(--line); min-height:47px; display:flex; align-items:center; gap:8px; }
     #pet-3d-studio .section-head svg { flex:none; }
+    #pet-3d-studio .page-menu { display:grid; gap:4px; padding:8px; border-bottom:1px solid var(--line); }
+    #pet-3d-studio .page-menu button {
+      min-height:31px; padding:5px 8px; text-align:left; font-size:12px;
+      background:transparent; border-color:transparent;
+    }
+    #pet-3d-studio .page-menu button[aria-pressed="true"] { background:var(--accent); border-color:#426f62; }
     #pet-3d-studio .form { display:grid; gap:8px; padding:13px; }
     #pet-3d-studio .upload {
       display:grid; grid-template-rows:auto auto auto; gap:4px; padding:6px 6px 8px; text-align:left;
@@ -79,7 +85,7 @@
     }
     #pet-3d-studio .stage[data-view="godot"] .screen { background:#fff; }
     #pet-3d-studio video { display:block; width:100%; height:100%; object-fit:contain; }
-    #pet-3d-studio .scene-state { position:absolute; top:11px; left:12px; font-size:12px; display:flex; align-items:center; gap:6px; }
+    #pet-3d-studio .scene-state { font-size:12px; display:flex; align-items:center; gap:6px; }
     #pet-3d-studio .scene-state::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--teal); }
     #pet-3d-studio .empty { display:grid; place-content:center; text-align:center; gap:6px; width:100%; height:100%; padding:12px; background:#1e292f; }
     #pet-3d-studio .view-foot { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:9px 11px; border-top:1px solid var(--line); }
@@ -134,8 +140,9 @@ body { margin: 0; }
 }
 #pet-3d-studio #viewport { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
 #pet-3d-studio #model-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background:#233337; }
-#pet-3d-studio .scene-state { z-index: 1; pointer-events: none; }
 #pet-3d-studio .scene-state:empty { display: none; }
+#pet-3d-studio #model-views, #pet-3d-studio #video-title + .scene-state { margin-left:auto; }
+#pet-3d-studio #video-title[hidden] + .scene-state { margin-left:0; }
 #pet-3d-studio .empty { background: transparent; }
 #pet-3d-studio .empty.empty-over-poster {
   position: absolute; inset: auto 10px 10px; min-height: 0; padding: 5px 8px;
