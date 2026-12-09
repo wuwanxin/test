@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#151b20">
   <title>宠物创作工作台</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="/assets/studio.css">
+  <link rel="stylesheet" href="/assets/studio.css?v=workbench-layout-20261209">
   <script type="importmap">{"imports":{"three":"/vendor/build/three.module.min.js"}}</script>
-  <script type="module" src="/assets/studio.js"></script>
+  <script type="module" src="/assets/studio.js?v=workbench-layout-20261209"></script>
 </head>
 <body>
   <div id="pet-3d-studio">
@@ -29,14 +29,15 @@
             <h3>输入照片</h3>
             <label class="upload" id="drop-zone">
               <img id="input-photo" alt="输入宠物照片" hidden>
-              <span class="upload-title">选择或拖入照片</span>
+              <span class="upload-title" id="upload-title">选择或拖入照片</span>
               <span class="upload-caption" id="photo-name">JPG、PNG、WebP · 最大 10 MB</span>
               <input type="file" name="photo" id="photo" accept="image/jpeg,image/png,image/webp">
             </label>
             <button type="button" class="sample-source" id="use-sample" hidden>用示例照片生成</button>
-            <label id="breed-field" class="field">体型精修
-              <select name="breed"><option value="">使用原始生成体型</option><option value="corgi">柯基</option></select>
-            </label>
+            <details class="generation-details" id="breed-field">
+              <summary>体型精修 <span id="breed-selection" class="muted"></span></summary>
+              <select name="breed" aria-label="体型精修"><option value="">使用原始生成体型</option><option value="corgi">柯基</option></select>
+            </details>
             <label id="prompt-field" class="field" hidden>动作描述 <span class="muted">可选</span>
               <textarea name="prompt" rows="3" maxlength="600" placeholder="例如，轻轻转头看向镜头，自然眨眼"></textarea>
             </label>
@@ -44,7 +45,11 @@
           </div>
           <section class="steps" aria-label="生成进度">
             <div class="step-header"><h3>生成进度</h3><span class="muted" id="job-state" aria-live="polite"></span></div>
-            <ol id="stage-list"></ol>
+            <ol id="progress-summary"></ol>
+            <details class="generation-details" id="progress-details">
+              <summary>查看生成明细</summary>
+              <ol id="stage-list"></ol>
+            </details>
           </section>
           <div class="submit"><button type="submit" class="primary" id="generate">开始生成</button></div>
         </form>
@@ -76,10 +81,11 @@
           </div>
         </div>
         <div class="stage">
-          <span class="scene-state" id="scene-status"></span>
+          <span class="scene-state" id="scene-status">柯基 · 示例角色</span>
+          <img id="model-poster" src="/samples/corgi/model-poster" alt="柯基示例模型预览">
           <div id="viewport" hidden aria-label="可旋转的 3D 模型"></div>
           <video id="video" controls playsinline preload="metadata" hidden></video>
-          <div class="empty" id="empty"><p id="empty-message">选择一个示例，或上传照片开始生成。</p></div>
+          <div class="empty" id="empty" hidden><p id="empty-message"></p></div>
         </div>
         <div class="view-foot">
           <div class="play-group">
@@ -100,9 +106,9 @@
         </div>
       </main>
       <aside class="right" aria-label="资产与任务">
-        <div class="section-head" role="group" aria-label="结果面板">
-          <button type="button" data-panel="library" aria-pressed="true" id="library-label">资产</button>
-          <button type="button" data-panel="properties" aria-pressed="false">属性</button>
+        <div class="section-head asset-heading">
+          <h2 id="library-label">角色资产</h2>
+          <button type="button" id="properties-toggle" aria-controls="properties" aria-expanded="false">属性</button>
         </div>
         <section class="asset-panel" id="library">
           <h3 id="samples-heading">示例角色</h3>

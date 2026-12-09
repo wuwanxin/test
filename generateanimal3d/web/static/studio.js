@@ -1,17 +1,23 @@
 const get = id => document.getElementById(id);
 const choices = {
-  model: {name: "生成 3D 资产", library: "资产", sampleTitle: "示例角色", stages: {
+  model: {name: "生成 3D 资产", library: "角色资产", sampleTitle: "示例角色", stages: {
     recognition: "识别宠物", segmentation: "照片预处理", reconstruction: "模型生成", refinement: "体型精修",
     compatibility: "网格兼容检查", rigging: "关节定位", skinning: "蒙皮", fur: "毛发适配", export: "角色导出",
     web_groom: "网页毛发"
   }},
-  video: {name: "生成视频", library: "视频", sampleTitle: "示例视频", stages: {
+  video: {name: "生成视频", library: "视频资产", sampleTitle: "示例视频", stages: {
     preparation: "照片预处理", video: "视频生成", encoding: "视频导出"
   }}
 };
 const labels = {queued: "排队中", running: "进行中", completed: "已完成", failed: "失败", skipped: "已跳过"};
 const samples = {corgi: "柯基", longhair: "长毛条纹猫"};
 const pageTitles = {generate: "生成 3D 资产", animation: "动画", groom: "毛发"};
+const modelProgress = {
+  "照片预处理": ["recognition", "segmentation"],
+  "建模与绑骨": ["reconstruction", "refinement", "compatibility", "rigging", "skinning"],
+  "适配毛发": ["fur", "web_groom"],
+  "导出角色": ["export"]
+};
 const states = Object.fromEntries(Object.keys(choices).map(key => [key, {panel: "library", sample: "corgi"}]));
 let mode = "model";
 let modelPage = "generate";
@@ -24,8 +30,12 @@ let showGroom = true;
 let photoUrl;
 let submitting = false;
 const video = get("video");
+const modelPoster = get("model-poster");
 const form = get("generate-form");
 const photo = get("photo");
+const breed = form.elements.breed;
+const viewerUrl = new URL("./viewer.js", import.meta.url);
+viewerUrl.search = new URL(import.meta.url).search;
 
 function node(tag, text, className) {
   const element = document.createElement(tag);
@@ -54,18 +64,30 @@ function setError(message) {
 
 function renderProgress(job) {
   get("job-state").textContent = job ? labels[job.status] : "待提交";
-  const stages = Object.entries(choices[mode].stages).map(([id, label]) => {
-    const status = job?.stages?.[id]?.status;
+  const stepRow = (label, status, progress) => {
     const step = node("li", null, "step");
     step.dataset.state = status === "completed" ? "done" : status === "running" ? "active" : status || "";
     const dot = node("span", status === "completed" ? "✓" : status === "skipped" ? "–" : "", "dot");
     dot.setAttribute("aria-hidden", "true");
-    const progress = id === "video" && status === "running" && job.progress;
     step.append(dot, node("span", label, "step-name"), node("span",
       progress ? progress.step + "/" + progress.total : labels[status] || "等待", "step-note"));
     return step;
+  };
+  const details = Object.entries(choices[mode].stages).map(([id, label]) => {
+    const status = job?.stages?.[id]?.status;
+    return stepRow(label, status, id === "video" && status === "running" ? job.progress : null);
   });
-  get("stage-list").replaceChildren(...stages);
+  const grouped = mode === "model";
+  get("progress-details").hidden = !grouped;
+  get("stage-list").replaceChildren(...(grouped ? details : []));
+  const summary = grouped ? Object.entries(modelProgress).map(([label, ids]) => {
+    const statuses = ids.map(id => job?.stages?.[id]?.status);
+    const complete = statuses.every(status => status === "completed" || status === "skipped");
+    const status = statuses.includes("failed") ? "failed" : complete ? "completed" :
+      statuses.includes("running") || statuses.includes("completed") ? "running" : undefined;
+    return stepRow(label, status);
+  }) : details;
+  get("progress-summary").replaceChildren(...summary);
 }
 
 function renderHistory() {
@@ -127,9 +149,10 @@ function renderProperties(job) {
   get("properties").replaceChildren(node("h3", title), ...((sample || job?.status === "completed") ? [list] : []));
 }
 
-function setScene(message) {
+function setScene(message, overPoster = false) {
   get("empty-message").textContent = message;
   get("empty").hidden = !message;
+  get("empty").classList.toggle("empty-over-poster", overPoster);
 }
 
 function setPlaybackLabel(state) {
@@ -168,6 +191,7 @@ async function renderMedia(job) {
   get("reset-view").hidden = true;
   get("viewer-help").textContent = "";
   get("viewport").hidden = true;
+  modelPoster.hidden = true;
   video.hidden = true;
   get("skeleton").disabled = true;
   if (videoUrl) {
@@ -180,16 +204,22 @@ async function renderMedia(job) {
     setScene(job?.message || (job?.status === "queued" ? "正在等待 GPU。" : job ? "正在处理照片与角色资产。" : "选择一个示例，或上传照片开始生成。"));
     return;
   }
-  setScene("正在加载 3D 模型…");
+  if (sample) {
+    modelPoster.src = "/samples/" + sample + "/model-poster";
+    modelPoster.alt = samples[sample] + "示例模型预览";
+    modelPoster.hidden = false;
+  }
+  setScene("正在加载 3D 模型…", Boolean(sample));
   try {
     if (!viewer) {
-      const {ModelViewer} = await import("/assets/viewer.js");
+      const {ModelViewer} = await import(viewerUrl.href);
       if (current !== revision) return;
       viewer = new ModelViewer(get("viewport"));
     }
     const result = await viewer.load(modelUrl);
     if (!result || current !== revision) return;
     setScene("");
+    modelPoster.hidden = true;
     get("viewport").hidden = false;
     viewer.resizeFrame();
     viewer.reset();
@@ -227,7 +257,7 @@ async function renderMedia(job) {
   } catch (error) {
     if (current !== revision) return;
     console.error(error);
-    setScene("当前浏览器无法预览此模型，可以下载后查看。");
+    setScene("当前浏览器无法预览 3D 模型，可以下载后查看。", Boolean(sample));
   }
 }
 
@@ -238,7 +268,6 @@ function render() {
   const isVideo = mode === "video";
   const showGeneration = isVideo || modelPage === "generate";
   for (const button of document.querySelectorAll("[data-mode]")) button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
-  for (const button of document.querySelectorAll("[data-panel]")) button.setAttribute("aria-pressed", String(button.dataset.panel === state.panel));
   for (const button of document.querySelectorAll("[data-page]")) button.setAttribute("aria-pressed", String(button.dataset.page === modelPage));
   get("task-title").textContent = isVideo ? config.name : pageTitles[modelPage];
   get("generate").textContent = submitting ? "正在提交…" : isVideo ? config.name : "开始生成";
@@ -254,9 +283,13 @@ function render() {
   get("video-title").hidden = !isVideo;
   get("library-label").textContent = config.library;
   get("samples-heading").textContent = config.sampleTitle;
-  get("library").hidden = state.panel !== "library";
-  get("properties").hidden = state.panel !== "properties";
+  const showProperties = state.panel === "properties";
+  get("properties-toggle").textContent = showProperties ? "返回" : "属性";
+  get("properties-toggle").setAttribute("aria-expanded", String(showProperties));
+  get("library").hidden = showProperties;
+  get("properties").hidden = !showProperties;
   get("use-sample").hidden = !state.sample || Boolean(state.job) || Boolean(state.input);
+  get("breed-selection").textContent = breed.value ? breed.selectedOptions[0].textContent : "";
   renderProgress(job);
   renderGallery();
   renderHistory();
@@ -274,6 +307,7 @@ function renderPhoto() {
   if (source) image.src = source;
   else image.removeAttribute("src");
   image.hidden = !source;
+  get("upload-title").textContent = source ? "更换照片" : "选择或拖入照片";
   get("photo-name").textContent = state.input?.name || (saved ? "已提交的宠物照片" :
     state.sample ? samples[state.sample] + "示例照片" : "JPG、PNG、WebP · 最大 10 MB");
 }
@@ -316,8 +350,9 @@ for (const button of document.querySelectorAll("[data-mode]")) button.addEventLi
   renderPhoto();
   render();
 });
-for (const button of document.querySelectorAll("[data-panel]")) button.addEventListener("click", () => {
-  states[mode].panel = button.dataset.panel;
+get("properties-toggle").addEventListener("click", () => {
+  const state = states[mode];
+  state.panel = state.panel === "properties" ? "library" : "properties";
   render();
 });
 get("skeleton").addEventListener("click", () => {
@@ -338,6 +373,7 @@ get("groom").addEventListener("click", () => {
   viewer?.showGroom(showGroom);
 });
 get("reset-view").addEventListener("click", () => viewer?.reset());
+breed.addEventListener("change", render);
 photo.addEventListener("change", () => { takePhoto(photo.files[0]); photo.value = ""; });
 get("drop-zone").addEventListener("dragover", event => event.preventDefault());
 get("drop-zone").addEventListener("drop", event => { event.preventDefault(); takePhoto(event.dataTransfer.files[0]); });
