@@ -280,7 +280,7 @@ function render() {
   get("generate").disabled = submitting;
   form.hidden = !showGeneration;
   get("groom-settings").hidden = isVideo || modelPage !== "groom";
-  get("preview-controls").hidden = showGeneration;
+  get("animation-controls").hidden = isVideo || modelPage !== "animation";
   get("breed-field").hidden = isVideo;
   get("prompt-field").hidden = !isVideo;
   get("model-pages").hidden = isVideo;
@@ -346,6 +346,10 @@ for (const [id, label] of Object.entries(samples)) {
 }
 
 for (const button of document.querySelectorAll("[data-page]")) button.addEventListener("click", () => {
+  if (button.dataset.page === "groom" && modelPage !== "groom") {
+    viewer?.restoreStance();
+    setPlaybackLabel("rest");
+  }
   modelPage = button.dataset.page;
   render();
 });

@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#151b20">
   <title>宠物创作工作台</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="/assets/studio.css?v=workbench-motion-panel-20261209">
+  <link rel="stylesheet" href="/assets/studio.css?v=workbench-groom-first-20261209">
   <script type="importmap">{"imports":{"three":"/vendor/build/three.module.min.js"}}</script>
-  <script type="module" src="/assets/studio.js?v=workbench-motion-panel-20261209"></script>
+  <script type="module" src="/assets/studio.js?v=workbench-groom-first-20261209"></script>
 </head>
 <body>
   <div id="pet-3d-studio">
@@ -26,8 +26,8 @@
         <header class="section-head" id="video-settings-title" hidden><h2>生成视频</h2></header>
         <nav class="page-menu" id="model-pages" aria-label="角色分页">
           <button type="button" data-page="generate" aria-pressed="true">生成 3D 资产</button>
-          <button type="button" data-page="animation" aria-pressed="false">动画</button>
           <button type="button" data-page="groom" aria-pressed="false">毛发</button>
+          <button type="button" data-page="animation" aria-pressed="false">动画</button>
         </nav>
         <form id="generate-form">
           <div class="form">
@@ -64,8 +64,11 @@
             <dt>毛发资产</dt><dd id="groom-label">等待角色</dd>
             <dt>毛根绑定</dt><dd>随身体变形</dd>
           </dl>
+          <button type="button" id="groom" aria-label="显示毛发" aria-pressed="true" hidden>
+            <span>显示毛发</span><span class="switch-indicator" aria-hidden="true"></span>
+          </button>
         </section>
-        <div class="page-settings" id="preview-controls" role="group" aria-label="动画与毛发预览" hidden>
+        <div class="page-settings" id="animation-controls" role="group" aria-label="动画控制" hidden>
           <label class="field">
             预置动作
             <select id="motion-select" disabled>
@@ -78,9 +81,6 @@
             <button type="button" id="rest-pose" disabled>恢复站姿</button>
           </div>
           <span class="muted" id="pose-label" aria-live="polite" hidden>站姿</span>
-          <button type="button" id="groom" aria-label="显示毛发" aria-pressed="true" hidden>
-            <span>显示毛发</span><span class="switch-indicator" aria-hidden="true"></span>
-          </button>
         </div>
       </aside>
       <main class="viewer" aria-label="结果预览">
