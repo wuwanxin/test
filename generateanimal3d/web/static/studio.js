@@ -30,6 +30,7 @@ let photoUrl;
 let submitting = false;
 const video = get("video");
 const modelPoster = get("model-poster");
+const motionSelect = get("motion-select");
 const form = get("generate-form");
 const photo = get("photo");
 const breed = form.elements.breed;
@@ -155,9 +156,19 @@ function setScene(message, overPoster = false) {
 }
 
 function setPlaybackLabel(state) {
-  get("play").textContent = {rest: "播放跑步", playing: "暂停", paused: "继续播放"}[state];
+  get("play").textContent = {rest: "播放", playing: "暂停", paused: "继续播放"}[state];
   get("pose-label").textContent = {rest: "站姿", playing: "跑步中", paused: "已暂停"}[state];
   get("rest-pose").disabled = state === "rest";
+}
+
+function setRunPreset(label, available = false) {
+  const option = get("run-option");
+  option.hidden = !available;
+  option.textContent = available ? label : "";
+  get("motion-placeholder").textContent = available ? "选择动作" : label;
+  motionSelect.disabled = !available;
+  motionSelect.value = available ? "run" : "";
+  get("play").disabled = !available;
 }
 
 async function renderMedia(job) {
@@ -181,11 +192,10 @@ async function renderMedia(job) {
   mediaKey = key;
   const current = ++revision;
   video.pause();
-  get("presets").hidden = true;
   get("pose-label").hidden = true;
   setPlaybackLabel("rest");
   get("groom").hidden = true;
-  get("run-label").textContent = modelUrl ? "准备中" : "等待角色";
+  setRunPreset(modelUrl ? "正在准备动作…" : "等待角色");
   get("groom-label").textContent = groomUrl ? "加载中" : modelUrl ? "暂无毛发" : "等待角色";
   get("reset-view").hidden = true;
   get("viewer-help").textContent = "";
@@ -224,20 +234,16 @@ async function renderMedia(job) {
     viewer.reset();
     viewer.showSkeleton(showBones);
     get("skeleton").disabled = !result.skeleton;
-    get("presets").hidden = !result.animated;
     get("pose-label").hidden = false;
     const run = (job?.run_motion?.includes("/cat/") || sample === "longhair") ? "猫类跑步" : "犬类跑步";
-    if (result.animated || !job?.run_motion) get("run-label").textContent = result.animated ? run : "暂无匹配动作";
+    if (result.animated || !job?.run_motion) setRunPreset(result.animated ? run : "暂无匹配动作", result.animated);
     get("reset-view").hidden = false;
     get("viewer-help").textContent = "拖动旋转 · 滚动缩放";
     if (job?.run_motion && !result.animated) {
       viewer.loadRunPreset(job.run_motion).then(loaded => {
-        if (current === revision && loaded) {
-          get("presets").hidden = false;
-          get("run-label").textContent = run;
-        }
+        if (current === revision && loaded) setRunPreset(run, true);
       }).catch(error => {
-        if (current === revision) get("run-label").textContent = "动作暂不可用";
+        if (current === revision) setRunPreset("动作暂不可用");
         console.warn(error);
       });
     }
@@ -256,6 +262,7 @@ async function renderMedia(job) {
   } catch (error) {
     if (current !== revision) return;
     console.error(error);
+    setRunPreset("角色预览不可用");
     setScene("当前浏览器无法预览 3D 模型，可以下载后查看。", Boolean(sample));
   }
 }
@@ -272,7 +279,6 @@ function render() {
   get("generate").textContent = submitting ? "正在提交…" : isVideo ? config.name : "开始生成";
   get("generate").disabled = submitting;
   form.hidden = !showGeneration;
-  get("animation-settings").hidden = isVideo || modelPage !== "animation";
   get("groom-settings").hidden = isVideo || modelPage !== "groom";
   get("preview-controls").hidden = showGeneration;
   get("breed-field").hidden = isVideo;
@@ -358,6 +364,13 @@ get("skeleton").addEventListener("click", () => {
   showBones = !showBones;
   get("skeleton").setAttribute("aria-pressed", String(showBones));
   viewer?.showSkeleton(showBones);
+});
+motionSelect.addEventListener("change", () => {
+  if (!motionSelect.value) {
+    viewer?.restoreStance();
+    setPlaybackLabel("rest");
+  }
+  get("play").disabled = !motionSelect.value;
 });
 get("play").addEventListener("click", () => {
   setPlaybackLabel(viewer.togglePlayback() ? "playing" : "paused");
