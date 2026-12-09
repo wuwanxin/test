@@ -82,6 +82,10 @@ def work_path(directory, job):
     return directory / "workflow" / run if run else None
 
 
+def motion_file(species):
+    return DATA / "motions" / f"{species}-run.json"
+
+
 def prepare_web_groom(package, glb, directory, blender):
     groom = directory / MEDIA["groom"][0]
     adapters.execute(
@@ -170,6 +174,11 @@ def public_job(directory):
     result["stages"] = stages
     result["progress"] = state.get("progress")
     result["files"] = {name: f"/api/jobs/{job['id']}/files/{name}" for name, path in paths.items() if path.is_file()}
+    if is_model and job["status"] == "completed":
+        recognition = read(run / "reports/recognition.json")
+        species = next((entry.get("species") for entry in recognition["subjects"] if entry["id"] == "pet"), None)
+        if species in ("cat", "dog") and motion_file(species).is_file():
+            result["run_motion"] = f"/motions/{species}/run"
     return result
 
 
@@ -330,3 +339,10 @@ def sample_file(animal: str, kind: str):
     if not path.is_file():
         raise HTTPException(404)
     return FileResponse(path, media_type=mime)
+
+
+@app.get("/motions/{species}/run")
+def preset_run(species: str):
+    if species not in ("cat", "dog") or not motion_file(species).is_file():
+        raise HTTPException(404)
+    return FileResponse(motion_file(species), media_type="application/json")

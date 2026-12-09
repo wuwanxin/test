@@ -1,6 +1,6 @@
 # 内网工作台
 
-工作台的两个入口分别调用现有的 GenerateAnimal3D 工作流与 Wan 2.2 图生视频。浏览器直接打开中央模型视窗，可旋转、缩放和显示骨架。现有示例可以播放 GLB 中烘焙的跑步动作。新生成的角色可下载 GLB 和毛束等配套资产。
+工作台的两个入口分别调用现有的 GenerateAnimal3D 工作流与 Wan 2.2 图生视频。浏览器直接打开中央模型视窗，可旋转、缩放和显示骨架。猫和狗的跑步动作按识别类别匹配。新生成的角色可下载 GLB 和毛束等配套资产。
 
 ## 运行
 
@@ -13,6 +13,17 @@ sh web/start.sh
 `GANIMAL_WEB_PORT` 默认是 18080。部署在反向代理后时，转发原始 Host，并允许至少 11 MB 的请求体。通过 `GET /health` 检查服务及主要依赖。队列与上传照片保存在 `web-runs/`，只允许一个服务进程访问该队列。已有 GPU 锁协调不同工作流的 GPU 使用。可用环境变量包括 `GANIMAL_WEB_DATA`、`GANIMAL_WEB_CONFIG`、`GANIMAL_VIDEO_PYTHON` 和 `GANIMAL_VIDEO_MODEL`。
 
 在 `web-runs/samples/corgi/` 和 `web-runs/samples/longhair/` 中部署已获准展示的 `character.glb`、`generated.mp4`，以及各自的 `model-photo.jpg`、`video-photo.jpg`、`model-poster.jpg` 和 `video-poster.jpg`。同浏览器的任务历史通过会话 Cookie 隔离。
+
+## 预置跑步动作
+
+发布已验收的猫和柯基跑步版本时，在服务器本地执行以下命令。输入的工作流任务应是制作这两个动作时的参考角色任务。
+
+```sh
+python web/encode_motion.py studies/motion-preview-20261202 \
+  studies/model-build-20261201/runs/job-20261201-140602-ce419b38 web-runs/motions
+```
+
+新生成的 GLB 使用独立动作轨道。浏览器核对 SMAL 版本、关节名称和层级，播放局部旋转并按角色自身的离地高度放置原地跑步循环。示例 GLB 仍可播放已烘焙的跑步片段。毛发使用回放时的蒙皮位置更新，下载的角色包继续沿用独立动作工作流。
 
 ## Three.js 毛发预览
 

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from '/vendor/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from '/vendor/examples/jsm/loaders/GLTFLoader.js';
 import { Groom } from './groom.js';
+import { createRunClip } from './preset-motion.js';
 
 export class ModelViewer {
   constructor(element) {
@@ -65,6 +66,7 @@ export class ModelViewer {
       return null;
     }
     this.object = gltf.scene;
+    this.profile = gltf.parser.json.extras?.skeletonProfile;
     this.body = null;
     this.object.traverse(node => {
       if (node.isSkinnedMesh && !this.body) this.body = node;
@@ -169,5 +171,23 @@ export class ModelViewer {
     this.playing = !this.playing;
     if (this.playing) this.action.play();
     return this.playing;
+  }
+
+  async loadRunPreset(url) {
+    const request = this.request;
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Unable to load the run preset");
+    const motion = await response.json();
+    if (request !== this.request) return false;
+    const clip = createRunClip(this.body, this.object, this.profile, motion);
+    this.action = this.mixer.clipAction(clip);
+    return true;
+  }
+
+  restoreStance() {
+    this.playing = false;
+    this.action?.stop();
+    if (this.groom?.lines.visible) this.updateGroom();
+    this.needsRender = true;
   }
 }

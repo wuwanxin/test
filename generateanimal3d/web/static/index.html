@@ -67,7 +67,11 @@
         </div>
         <div class="view-foot">
           <div class="play-group">
-            <button type="button" id="play" hidden>播放跑步</button>
+            <div class="play-group" id="presets" role="group" aria-label="预置动作" hidden>
+              <span class="muted">预置动作</span>
+              <button type="button" id="play">播放跑步</button>
+              <button type="button" id="rest-pose" disabled>恢复站姿</button>
+            </div>
             <button type="button" id="reset-view" hidden>重置视角</button>
             <span class="muted" id="viewer-help"></span>
           </div>

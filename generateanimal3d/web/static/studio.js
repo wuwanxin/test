@@ -125,12 +125,13 @@ async function renderMedia(job) {
     download.download = mode === "video" ? "pet.mp4" : files.bundle ? "character-assets.zip" : "character.glb";
     download.textContent = mode === "video" ? "下载 MP4" : files.bundle ? "下载角色资产包" : "下载示例 GLB";
   }
-  const key = mode + ":" + (modelUrl || videoUrl || job?.status || "") + ":" + groomUrl;
+  const key = mode + ":" + (modelUrl || videoUrl || job?.status || "") + ":" + groomUrl + ":" + (job?.run_motion || "");
   if (mediaKey === key) return;
   mediaKey = key;
   const current = ++revision;
   video.pause();
-  get("play").hidden = true;
+  get("presets").hidden = true;
+  get("rest-pose").disabled = true;
   get("groom").hidden = true;
   get("reset-view").hidden = true;
   get("viewer-help").textContent = "";
@@ -162,10 +163,18 @@ async function renderMedia(job) {
     viewer.reset();
     viewer.showSkeleton(showBones);
     get("skeleton").disabled = !result.skeleton;
-    get("play").hidden = !result.animated;
+    get("presets").hidden = !result.animated;
     get("play").textContent = "播放跑步";
     get("reset-view").hidden = false;
     get("viewer-help").textContent = "拖动旋转 · 滚动缩放";
+    if (job?.run_motion && !result.animated) {
+      viewer.loadRunPreset(job.run_motion).then(loaded => {
+        if (current === revision && loaded) get("presets").hidden = false;
+      }).catch(error => {
+        if (current === revision) get("scene-status").textContent = "预置动作暂不可用";
+        console.warn(error);
+      });
+    }
     if (groomUrl) {
       try {
         const loaded = await viewer.loadGroom(groomUrl, showGroom);
@@ -275,7 +284,15 @@ for (const key of ["appearance", "skeleton"]) get(key).addEventListener("click",
   get("skeleton").setAttribute("aria-pressed", String(showBones));
   viewer?.showSkeleton(showBones);
 });
-get("play").addEventListener("click", () => { get("play").textContent = viewer.togglePlayback() ? "暂停" : "播放跑步"; });
+get("play").addEventListener("click", () => {
+  get("play").textContent = viewer.togglePlayback() ? "暂停" : "播放跑步";
+  get("rest-pose").disabled = false;
+});
+get("rest-pose").addEventListener("click", () => {
+  viewer.restoreStance();
+  get("play").textContent = "播放跑步";
+  get("rest-pose").disabled = true;
+});
 get("groom").addEventListener("click", () => {
   showGroom = !showGroom;
   get("groom").setAttribute("aria-pressed", String(showGroom));
