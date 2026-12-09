@@ -65,7 +65,7 @@
     #pet-3d-studio button.primary:hover:not(:disabled) { background:#b0f4db; }
     #pet-3d-studio .viewer { min-width:0; min-height:520px; display:grid; grid-template-rows:auto 1fr auto; background:#141b20; }
     #pet-3d-studio .view-head { min-height:47px; padding:6px 11px; display:flex; align-items:center; justify-content:space-between; gap:6px 10px; flex-wrap:wrap; border-bottom:1px solid var(--line); }
-    #pet-3d-studio .view-buttons { display:flex; gap:5px; }
+    #pet-3d-studio .view-buttons { display:flex; gap:5px; flex-wrap:wrap; }
     #pet-3d-studio .view-buttons button { padding:5px 8px; border-color:transparent; background:transparent; min-height:32px; font-size:12px; }
     #pet-3d-studio .view-buttons button[aria-pressed="true"] { border-color:#426f62; background:var(--accent); }
     #pet-3d-studio select { background:var(--raised); border:1px solid var(--line); border-radius:7px; padding:5px 6px; font-size:11px; min-height:31px; }
@@ -165,6 +165,20 @@ body { margin: 0; }
 #pet-3d-studio .asset-panel dt { color: var(--sub); }
 #pet-3d-studio .jobs { display: grid; gap: 6px; }
 #pet-3d-studio .job-row { display: flex; align-items: center; justify-content: space-between; gap: 5px; padding: 7px; font-size: 12px; }
+#pet-3d-studio .job-row:has(.history-photo) { justify-content: flex-start; gap: 8px; }
+#pet-3d-studio .history-photo { width: 34px; height: 30px; object-fit: cover; border-radius: 4px; flex: none; }
+#pet-3d-studio #history-title, #pet-3d-studio #active-title { margin-top: 4px; }
+#pet-3d-studio .page-settings { padding: 12px 13px; }
+#pet-3d-studio .page-settings dl {
+  display: grid; grid-template-columns: 1fr auto; gap: 7px 10px; margin-top: 10px; font-size: 12px;
+}
+#pet-3d-studio .page-settings dt { color: var(--sub); }
+#pet-3d-studio .page-settings dd { text-align: right; }
+#pet-3d-studio button.preview-play { background: var(--teal); color: #12332c; border-color: var(--teal); font-weight: 650; }
+#pet-3d-studio button.preview-play:hover { background: #b0f4db; }
+#pet-3d-studio .switch-indicator { display: flex; align-items: center; flex: none; width: 29px; height: 16px; padding: 2px; border-radius: 10px; background: #586865; }
+#pet-3d-studio .switch-indicator::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); }
+#pet-3d-studio button[aria-pressed="true"] .switch-indicator { justify-content: flex-end; background: #528e79; }
 @media (max-width:850px) {
   #pet-3d-studio .workspace { grid-template-columns: minmax(184px,.7fr) minmax(0,2fr); min-height: auto; }
   #pet-3d-studio .mode-rail { grid-column: 1/-1; flex-direction: row; border-right: 0; border-bottom: 1px solid var(--line); }

@@ -11,8 +11,10 @@ const choices = {
 };
 const labels = {queued: "排队中", running: "进行中", completed: "已完成", failed: "失败", skipped: "已跳过"};
 const samples = {corgi: "柯基", longhair: "长毛条纹猫"};
+const pageTitles = {generate: "生成 3D 资产", animation: "动画", groom: "毛发"};
 const states = Object.fromEntries(Object.keys(choices).map(key => [key, {panel: "library", sample: "corgi"}]));
 let mode = "model";
+let modelPage = "generate";
 let history = [];
 let viewer;
 let mediaKey;
@@ -68,19 +70,40 @@ function renderProgress(job) {
 
 function renderHistory() {
   const records = history.filter(job => job.mode === mode);
-  get("history-title").hidden = !records.length;
-  get("jobs").replaceChildren(...records.map(job => {
+  const completed = records.filter(job => job.status === "completed");
+  const tasks = records.filter(job => job.status !== "completed");
+  const isVideo = mode === "video";
+  get("history-title").textContent = isVideo ? "我的视频" : "我的资产";
+  get("history-empty").textContent = isVideo ? "生成后的视频会显示在这里。" : "生成后的 3D 角色会显示在这里。";
+  get("history-empty").hidden = completed.length > 0;
+  get("completed-assets").hidden = completed.length === 0;
+  get("active-title").hidden = tasks.length === 0;
+  get("jobs").hidden = tasks.length === 0;
+  const entry = job => {
     const button = node("button", null, "job-row");
+    const timestamp = new Date(job.created).toLocaleString([], {month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit"});
     button.type = "button";
     button.setAttribute("aria-pressed", String(job.id === states[mode].job));
-    button.append(node("span", new Date(job.created).toLocaleString([], {month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit"})),
-      node("span", labels[job.status], "muted"));
+    const caption = node("span", timestamp);
+    if (job.status === "completed" && job.files.photo) {
+      const thumbnail = node("img", null, "history-photo");
+      thumbnail.alt = "";
+      thumbnail.loading = "lazy";
+      thumbnail.src = job.files.photo;
+      button.append(thumbnail, caption);
+    } else {
+      button.append(caption, node("span", labels[job.status], "muted"));
+    }
     button.addEventListener("click", () => {
-      states[mode].job = job.id;
+      Object.assign(states[mode], {job: job.id, input: null});
+      setError("");
+      renderPhoto();
       render();
     });
     return button;
-  }));
+  };
+  get("completed-assets").replaceChildren(...completed.map(entry));
+  get("jobs").replaceChildren(...tasks.map(entry));
 }
 
 function renderGallery() {
@@ -109,6 +132,12 @@ function setScene(message) {
   get("empty").hidden = !message;
 }
 
+function setPlaybackLabel(state) {
+  get("play").textContent = {rest: "播放跑步", playing: "暂停", paused: "继续播放"}[state];
+  get("pose-label").textContent = {rest: "站姿", playing: "跑步中", paused: "已暂停"}[state];
+  get("rest-pose").disabled = state === "rest";
+}
+
 async function renderMedia(job) {
   const sample = !job && states[mode].sample;
   const files = job?.files || {};
@@ -131,8 +160,11 @@ async function renderMedia(job) {
   const current = ++revision;
   video.pause();
   get("presets").hidden = true;
-  get("rest-pose").disabled = true;
+  get("pose-label").hidden = true;
+  setPlaybackLabel("rest");
   get("groom").hidden = true;
+  get("run-label").textContent = modelUrl ? "准备中" : "等待角色";
+  get("groom-label").textContent = groomUrl ? "加载中" : modelUrl ? "暂无毛发" : "等待角色";
   get("reset-view").hidden = true;
   get("viewer-help").textContent = "";
   get("viewport").hidden = true;
@@ -164,27 +196,33 @@ async function renderMedia(job) {
     viewer.showSkeleton(showBones);
     get("skeleton").disabled = !result.skeleton;
     get("presets").hidden = !result.animated;
-    get("play").textContent = "播放跑步";
+    get("pose-label").hidden = false;
+    const run = (job?.run_motion?.includes("/cat/") || sample === "longhair") ? "猫类跑步" : "犬类跑步";
+    if (result.animated || !job?.run_motion) get("run-label").textContent = result.animated ? run : "暂无匹配动作";
     get("reset-view").hidden = false;
     get("viewer-help").textContent = "拖动旋转 · 滚动缩放";
     if (job?.run_motion && !result.animated) {
       viewer.loadRunPreset(job.run_motion).then(loaded => {
-        if (current === revision && loaded) get("presets").hidden = false;
+        if (current === revision && loaded) {
+          get("presets").hidden = false;
+          get("run-label").textContent = run;
+        }
       }).catch(error => {
-        if (current === revision) get("scene-status").textContent = "预置动作暂不可用";
+        if (current === revision) get("run-label").textContent = "动作暂不可用";
         console.warn(error);
       });
     }
     if (groomUrl) {
       try {
         const loaded = await viewer.loadGroom(groomUrl, showGroom);
-        if (current === revision && loaded) get("groom").hidden = false;
+        if (current === revision && loaded) {
+          get("groom").hidden = false;
+          get("groom-label").textContent = "已加载";
+        }
       } catch (error) {
-        if (current === revision) get("viewer-help").textContent = "毛发暂不可用 · 可拖动旋转模型";
+        if (current === revision) get("groom-label").textContent = "毛发暂不可用";
         console.warn(error);
       }
-    } else if (job?.stages.web_groom?.status === "failed") {
-      get("viewer-help").textContent = "毛发暂不可用 · 可拖动旋转模型";
     }
   } catch (error) {
     if (current !== revision) return;
@@ -198,16 +236,22 @@ function render() {
   const state = states[mode];
   const job = selectedJob();
   const isVideo = mode === "video";
+  const showGeneration = isVideo || modelPage === "generate";
   for (const button of document.querySelectorAll("[data-mode]")) button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
   for (const button of document.querySelectorAll("[data-panel]")) button.setAttribute("aria-pressed", String(button.dataset.panel === state.panel));
-  get("task-title").textContent = config.name;
-  get("generate").textContent = submitting ? "正在提交…" : config.name;
+  for (const button of document.querySelectorAll("[data-page]")) button.setAttribute("aria-pressed", String(button.dataset.page === modelPage));
+  get("task-title").textContent = isVideo ? config.name : pageTitles[modelPage];
+  get("generate").textContent = submitting ? "正在提交…" : isVideo ? config.name : "开始生成";
   get("generate").disabled = submitting;
+  form.hidden = !showGeneration;
+  get("animation-settings").hidden = isVideo || modelPage !== "animation";
+  get("groom-settings").hidden = isVideo || modelPage !== "groom";
+  get("preview-controls").hidden = showGeneration;
   get("breed-field").hidden = isVideo;
   get("prompt-field").hidden = !isVideo;
+  get("model-pages").hidden = isVideo;
   get("model-views").hidden = isVideo;
   get("video-title").hidden = !isVideo;
-  get("result-kind").textContent = isVideo ? "图生视频" : "可驱动角色";
   get("library-label").textContent = config.library;
   get("samples-heading").textContent = config.sampleTitle;
   get("library").hidden = state.panel !== "library";
@@ -262,10 +306,8 @@ for (const [id, label] of Object.entries(samples)) {
   get("samples").append(button);
 }
 
-get("jobs").addEventListener("click", () => {
-  states[mode].input = null;
-  setError("");
-  renderPhoto();
+for (const button of document.querySelectorAll("[data-page]")) button.addEventListener("click", () => {
+  modelPage = button.dataset.page;
   render();
 });
 for (const button of document.querySelectorAll("[data-mode]")) button.addEventListener("click", () => {
@@ -278,20 +320,17 @@ for (const button of document.querySelectorAll("[data-panel]")) button.addEventL
   states[mode].panel = button.dataset.panel;
   render();
 });
-for (const key of ["appearance", "skeleton"]) get(key).addEventListener("click", () => {
-  showBones = key === "skeleton";
-  get("appearance").setAttribute("aria-pressed", String(!showBones));
+get("skeleton").addEventListener("click", () => {
+  showBones = !showBones;
   get("skeleton").setAttribute("aria-pressed", String(showBones));
   viewer?.showSkeleton(showBones);
 });
 get("play").addEventListener("click", () => {
-  get("play").textContent = viewer.togglePlayback() ? "暂停" : "播放跑步";
-  get("rest-pose").disabled = false;
+  setPlaybackLabel(viewer.togglePlayback() ? "playing" : "paused");
 });
 get("rest-pose").addEventListener("click", () => {
   viewer.restoreStance();
-  get("play").textContent = "播放跑步";
-  get("rest-pose").disabled = true;
+  setPlaybackLabel("rest");
 });
 get("groom").addEventListener("click", () => {
   showGroom = !showGroom;

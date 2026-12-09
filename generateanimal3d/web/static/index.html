@@ -20,7 +20,7 @@
     <div class="workspace">
       <nav class="mode-rail" aria-label="选择生成类型">
         <button type="button" data-mode="video" aria-pressed="false"><span class="rail-icon" aria-hidden="true">▶</span>生成视频</button>
-        <button type="button" data-mode="model" aria-pressed="true"><span class="rail-icon" aria-hidden="true">◇</span>生成 3D 资产</button>
+        <button type="button" data-mode="model" aria-pressed="true"><span class="rail-icon" aria-hidden="true">◇</span>3D 角色</button>
       </nav>
       <aside class="left" aria-label="生成设置">
         <header class="section-head"><h2 id="task-title">生成 3D 资产</h2></header>
@@ -46,18 +46,34 @@
             <div class="step-header"><h3>生成进度</h3><span class="muted" id="job-state" aria-live="polite"></span></div>
             <ol id="stage-list"></ol>
           </section>
-          <div class="submit"><button type="submit" class="primary" id="generate">生成 3D 资产</button></div>
+          <div class="submit"><button type="submit" class="primary" id="generate">开始生成</button></div>
         </form>
+        <section class="page-settings" id="animation-settings" aria-label="动画设置" hidden>
+          <h3>预置动作</h3>
+          <dl>
+            <dt>当前动作</dt><dd id="run-label">等待角色</dd>
+            <dt>播放方式</dt><dd>循环播放</dd>
+          </dl>
+        </section>
+        <section class="page-settings" id="groom-settings" aria-label="毛发设置" hidden>
+          <h3>角色毛束</h3>
+          <dl>
+            <dt>毛发资产</dt><dd id="groom-label">等待角色</dd>
+            <dt>毛根绑定</dt><dd>随身体变形</dd>
+          </dl>
+        </section>
       </aside>
       <main class="viewer" aria-label="结果预览">
         <div class="view-head">
           <h2 id="video-title" hidden>视频预览</h2>
+          <nav class="view-buttons" id="model-pages" aria-label="角色分页">
+            <button type="button" data-page="generate" aria-pressed="true">生成 3D 资产</button>
+            <button type="button" data-page="animation" aria-pressed="false">动画</button>
+            <button type="button" data-page="groom" aria-pressed="false">毛发</button>
+          </nav>
           <div class="view-buttons" id="model-views" role="group" aria-label="模型视图">
-            <button type="button" id="appearance" aria-pressed="true">模型外观</button>
-            <button type="button" id="skeleton" aria-pressed="false">骨架</button>
-            <button type="button" id="groom" aria-pressed="true" hidden>毛发</button>
+            <button type="button" id="skeleton" aria-pressed="false" disabled>显示骨架</button>
           </div>
-          <span class="muted" id="result-kind"></span>
         </div>
         <div class="stage">
           <span class="scene-state" id="scene-status"></span>
@@ -67,10 +83,15 @@
         </div>
         <div class="view-foot">
           <div class="play-group">
-            <div class="play-group" id="presets" role="group" aria-label="预置动作" hidden>
-              <span class="muted">预置动作</span>
-              <button type="button" id="play">播放跑步</button>
-              <button type="button" id="rest-pose" disabled>恢复站姿</button>
+            <div class="play-group" id="preview-controls" role="group" aria-label="动画与毛发预览" hidden>
+              <div class="play-group" id="presets" hidden>
+                <button type="button" class="preview-play" id="play">播放跑步</button>
+                <button type="button" id="rest-pose" disabled>恢复站姿</button>
+              </div>
+              <button type="button" id="groom" aria-label="显示毛发" aria-pressed="true" hidden>
+                <span>毛发</span><span class="switch-indicator" aria-hidden="true"></span>
+              </button>
+              <span class="muted" id="pose-label" aria-live="polite" hidden>站姿</span>
             </div>
             <button type="button" id="reset-view" hidden>重置视角</button>
             <span class="muted" id="viewer-help"></span>
@@ -86,7 +107,10 @@
         <section class="asset-panel" id="library">
           <h3 id="samples-heading">示例角色</h3>
           <div class="gallery" id="samples"></div>
-          <h3 id="history-title" hidden>我的任务</h3>
+          <h3 id="history-title">我的资产</h3>
+          <p class="muted" id="history-empty">生成后的 3D 角色会显示在这里。</p>
+          <div class="jobs" id="completed-assets"></div>
+          <h3 id="active-title" hidden>生成任务</h3>
           <div class="jobs" id="jobs"></div>
         </section>
         <section class="asset-panel" id="properties" hidden></section>
